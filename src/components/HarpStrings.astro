@@ -207,6 +207,8 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       const label = `${home}${raised.has(home) ? '♯' : ''} ${MODES[mode].name}`;
       info.innerHTML = `<strong>${label}</strong><br>${MODES[mode].desc}`;
     };
+    // Up-and-back arpeggio on the home chord (1-3-5-8-5-3-1).
+    const ARPEGGIO = [0, 2, 4, 7, 4, 2, 0];
     // Play scale steps up from the home note in the middle octave.
     let runTimers: number[] = [];
     const playRun = (steps: number[], gap: number) => {
@@ -225,7 +227,7 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       raised = new Set(k === 'G' ? ['F'] : k === 'D' ? ['F', 'C'] : []);
       levers.forEach((l) => l.classList.toggle('is-up', raised.has(l.dataset.lever!)));
       updateHome();
-      playRun([0, 2, 4, 7, 4, 2, 0], 120); // arpeggio in the new tuning
+      playRun(ARPEGGIO, 120); // arpeggio in the new tuning
     };
     const setMode = (m: number) => {
       mode = m;
@@ -302,7 +304,7 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       if (soundOn) ctx!.resume();
       btn.classList.toggle('is-on', soundOn);
       label.textContent = soundOn ? 'Turn sound off' : 'Turn sound on';
-      if (soundOn) strings.forEach((s, i) => setTimeout(() => pluck(s, 0.45), i * 38));
+      if (soundOn) playRun(ARPEGGIO, 120); // greet with the current tuning/mode
     });
 
     // ---- visuals ----
