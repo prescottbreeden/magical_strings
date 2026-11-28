@@ -254,7 +254,7 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       const key = Math.round(freq * 100);
       if (buffers.has(key)) return buffers.get(key)!;
       const sr = ctx!.sampleRate;
-      const len = Math.floor(sr * 3);
+      const len = Math.floor(sr * 2.6);
       const buf = ctx!.createBuffer(1, len, sr);
       const d = buf.getChannelData(0);
       const period = Math.max(2, Math.round(sr / freq));
@@ -263,11 +263,11 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       const burst = new Float32Array(period).map(() => Math.random() * 2 - 1);
       const pos = Math.floor(period / 7);
       for (let i = 0; i < period; i++) d[i] = burst[i] - 0.6 * burst[(i + pos) % period];
-      const decay = 0.9985 - freq / 60000;
+      const decay = 0.9982 - freq / 55000; // a touch shorter ring
       for (let i = period; i < len; i++) {
         d[i] = decay * 0.5 * (d[i - period] + d[i - period + 1]);
       }
-      for (let i = 0; i < 96; i++) d[i] *= i / 96;
+      for (let i = 0; i < 160; i++) d[i] *= i / 160; // softer, rounder pluck
       buffers.set(key, buf);
       return buf;
     };
@@ -294,11 +294,11 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
         // Warm the tone a little and add a touch of soundbox resonance.
         const lp = ctx.createBiquadFilter();
         lp.type = 'lowpass';
-        lp.frequency.value = 4200;
+        lp.frequency.value = 3200;
         const body = ctx.createBiquadFilter();
         body.type = 'peaking';
-        body.frequency.value = 220;
-        body.gain.value = 4;
+        body.frequency.value = 200;
+        body.gain.value = 5;
         lp.connect(body).connect(ctx.destination);
         out = lp;
       }
