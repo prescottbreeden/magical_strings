@@ -112,6 +112,10 @@ const ogUrl = new URL(og.src, Astro.site);
         const limit = Number(list.dataset.nextList) || 1;
         visible.forEach((el, i) => (el.hidden = i >= limit));
       });
+      // Sections that only list upcoming shows disappear once all have passed.
+      document.querySelectorAll<HTMLElement>('[data-hide-if-empty]').forEach((el) => {
+        if (!el.querySelector('[data-ends-at]:not([hidden])')) el.hidden = true;
+      });
       document.querySelectorAll<HTMLElement>('[data-empty-when]').forEach((msg) => {
         const sel = msg.dataset.emptyWhen!;
         const any = document.querySelector(`${sel}:not([hidden])`);

@@ -70,7 +70,7 @@ const doors = [
 
         {
           upcoming.length > 0 && (
-            <div class="next" data-next-list="1">
+            <div class="next" data-next-list="1" data-hide-if-empty>
               {upcoming.map((p) => (
                 <a class="next__card" href={`/concerts/#${p.eventKey}`} data-ends-at={p.end.getTime()}>
                   <span class="next__label">Next performance</span>
@@ -109,7 +109,7 @@ const doors = [
   <!-- ====================================================== coming up -->
   {
     upcoming.length > 0 && (
-      <section class="section container coming" data-reveal>
+      <section class="section container coming" data-reveal data-hide-if-empty>
         <div class="coming__head">
           <div>
             <span class="eyebrow">Coming up</span>
@@ -437,14 +437,18 @@ const doors = [
 
     &__list {
       list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-      gap: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem 4rem;
       text-align: center;
     }
 
+    // Fixed-width items so a wrapped last row stays centered.
     li {
+      flex: 0 1 24rem;
       display: grid;
+      align-content: start;
       gap: 0.4rem;
     }
 
