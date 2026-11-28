@@ -1,0 +1,22 @@
+---
+/**
+ * Event photos from events.toml ([[eventData.images]] src = "slides/x.jpg").
+ */
+import PhotoStrip from './PhotoStrip.astro';
+import type { EventImage } from '../lib/data';
+
+interface Props {
+  images: EventImage[];
+}
+---
+
+<div class="event-photos">
+  <PhotoStrip images={Astro.props.images} label="Event photos" />
+</div>
+
+<style>
+  .event-photos {
+    margin-block: 2.4rem;
+    --gutter: 0rem;
+  }
+</style>

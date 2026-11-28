@@ -1,0 +1,106 @@
+---
+import PerformanceStub from './PerformanceStub.astro';
+import EventImages from './EventImages.astro';
+import type { SiteEvent } from '../lib/data';
+
+interface Props {
+  event: SiteEvent;
+  past?: boolean;
+}
+const { event, past = false } = Astro.props;
+const [lead, ...more] = event.description;
+const now = new Date();
+const performances = past
+  ? event.performances
+  : event.performances.filter((p) => p.end > now);
+---
+
+<section class="event" id={event.key} data-event={past ? undefined : ''} data-reveal>
+  <header class="event__head">
+    <h2 class="event__title">{event.title}</h2>
+  </header>
+
+  <EventImages images={event.images} />
+
+  {lead && <p class="event__lead">{lead}</p>}
+  {
+    more.length > 0 && (
+      <details class="event__more">
+        <summary>Read more about this event</summary>
+        <div class="prose">
+          {more.map((line) => (
+            <p>{line}</p>
+          ))}
+        </div>
+      </details>
+    )
+  }
+
+  <h3 class="event__subhead">
+    {event.performancesTitle}
+    {!past && <span class="event__tz">All times Pacific</span>}
+  </h3>
+  <div class="event__list">
+    {performances.map((p) => <PerformanceStub p={p} past={past} />)}
+  </div>
+</section>
+
+<style lang="scss">
+  .event {
+    padding-block: 4rem;
+
+    & + & {
+      border-top: 0.1rem solid rgba(122, 90, 0, 0.18);
+    }
+
+    &__title {
+      font-size: clamp(2.8rem, 2rem + 1.6vw, 3.8rem);
+    }
+
+    &__lead {
+      max-width: 72ch;
+      margin-top: 1.6rem;
+    }
+
+    &__more {
+      max-width: 72ch;
+      margin-top: 1.2rem;
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--green);
+        min-height: 4.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .prose {
+        margin-top: 0.8rem;
+      }
+    }
+
+    &__subhead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 1.6rem;
+      margin: 3.2rem 0 1.6rem;
+      font-size: 2.4rem;
+    }
+
+    &__tz {
+      font-family: var(--font-body);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+    }
+
+    &__list {
+      display: grid;
+      gap: 1.8rem;
+    }
+  }
+</style>

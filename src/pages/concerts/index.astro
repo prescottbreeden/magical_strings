@@ -1,0 +1,172 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import KnotDivider from '../../components/KnotDivider.astro';
+import { KIND_LABEL, upcomingEvents } from '../../lib/data';
+import heroPhoto from '../../assets/2022_yuletide.jpg';
+
+const upcoming = upcomingEvents();
+const events = upcoming.filter((e) => e.kind === 'concert');
+const others = upcoming.filter((e) => e.kind !== 'concert');
+
+// schema.org MusicEvent → Google can show these as event rich results.
+const jsonLd = upcoming.flatMap((e) =>
+  e.performances.map((p) => ({
+    '@context': 'https://schema.org',
+    '@type': e.kind === 'camp' ? 'EducationEvent' : e.kind === 'concert' ? 'MusicEvent' : 'Event',
+    name: `Magical Strings — ${e.title}`,
+    startDate: p.start.toISOString(),
+    endDate: p.end.toISOString(),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: p.venue,
+      address: p.location,
+    },
+    performer: { '@type': 'MusicGroup', name: 'Magical Strings' },
+    description: e.description[0],
+    ...(p.ticketLink && p.ticketLink !== 'special'
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: p.ticketLink,
+            availability: p.soldout
+              ? 'https://schema.org/SoldOut'
+              : 'https://schema.org/InStock',
+          },
+        }
+      : {}),
+  }))
+);
+---
+
+<Base
+  title="Concerts & Tickets"
+  description="Upcoming Magical Strings concerts, including the annual Celtic Yuletide — dates, venues and tickets."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+
+  <div class="page-head container">
+    <span class="eyebrow">Come hear us play</span>
+    <h1>Concerts &amp; Tickets</h1>
+    <p class="lede">
+      Concerts, Yuletide celebrations and gatherings around the Northwest. Tap
+      “Add to calendar” on any show to save it to your phone or computer.
+    </p>
+  </div>
+
+  <div class="container">
+    <figure class="events-hero" data-reveal>
+      <Picture
+        src={heroPhoto}
+        alt="The Magical Strings family and Irish dancers on stage at Celtic Yuletide"
+        formats={['avif', 'webp']}
+        width={1200}
+        sizes="(max-width: 1200px) 100vw, 120rem"
+        priority
+      />
+    </figure>
+
+    <KnotDivider />
+
+    <div class="events">
+      {events.map((event) => <EventCard event={event} />)}
+      <p class="events__empty" data-empty-when=".events [data-event]" hidden={events.length > 0}>
+        There are no upcoming concerts right now. Please check back soon — or
+        <a href="mailto:info@magicalstrings.com">write to us</a> to hear first.
+      </p>
+    </div>
+
+    {
+      others.length > 0 && (
+        <section class="others" data-event-group>
+          <KnotDivider />
+          <div class="others__head">
+            <span class="eyebrow">Also coming up</span>
+            <h2>Workshops &amp; other events</h2>
+          </div>
+          {others.map((event) => (
+            <div class="others__item">
+              <span class="others__badge">{KIND_LABEL[event.kind]}</span>
+              <EventCard event={event} />
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    <aside class="past-link" data-reveal>
+      <h2>Looking for an earlier concert?</h2>
+      <p>Browse the programs, venues and harp camps from years past.</p>
+      <a class="btn btn--ghost" href="/concerts/past/">See past concerts &amp; events</a>
+    </aside>
+  </div>
+</Base>
+
+<style lang="scss">
+  .events-hero {
+    margin-bottom: 4rem;
+    :global(img) {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+      aspect-ratio: 16 / 8;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+  }
+
+  .events {
+    margin-top: 2rem;
+
+    &__empty {
+      margin: 4rem auto;
+      max-width: 50ch;
+      text-align: center;
+      font-size: 2.2rem;
+      font-family: var(--font-display);
+      font-style: italic;
+    }
+  }
+
+  .others {
+    margin-top: 6rem;
+
+    &__head {
+      text-align: center;
+      margin: 4rem 0 1rem;
+    }
+
+    &__badge {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 0.3rem 1.2rem;
+      border-radius: 99rem;
+      background: var(--walnut);
+      color: var(--parchment);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  }
+
+  .past-link {
+    margin-top: 6rem;
+    padding: 4rem;
+    text-align: center;
+    border-radius: var(--radius-lg);
+    background: var(--parchment-2);
+    border: 0.1rem solid rgba(122, 90, 0, 0.18);
+
+    h2 {
+      font-size: 2.8rem;
+    }
+    p {
+      margin: 0.8rem 0 2rem;
+      color: var(--ink-soft);
+    }
+  }
+</style>

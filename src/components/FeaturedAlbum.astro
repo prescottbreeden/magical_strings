@@ -1,0 +1,251 @@
+---
+/**
+ * Hero card. Front: a random album from the catalog (chosen in the browser on
+ * every visit) with a shuffle button. Back: a playable Celtic harp. A button
+ * flips the card over in 3D.
+ */
+import HarpStrings from './HarpStrings.astro';
+import { albums } from '../lib/data';
+
+const list = albums.map((a) => ({ id: a.album, name: a.name, title: a.title }));
+const first = list[0];
+---
+
+<figure class="featured" data-featured data-albums={JSON.stringify(list)}>
+  <figcaption class="featured__head">
+    <span class="featured__label" data-label>From the record shelf</span>
+    <button class="featured__btn" type="button" data-shuffle hidden>
+      <span aria-hidden="true">⤮</span> Shuffle<span class="visually-hidden"> to another album</span>
+    </button>
+  </figcaption>
+
+  <div class="featured__scene">
+    <div class="featured__card" data-card>
+      <div class="featured__face featured__face--front" data-front>
+        <div class="featured__slot" data-slot>
+          <noscript>
+            <a class="btn" href={`https://magicalstrings.bandcamp.com/album/${first.name}`}>
+              Listen to {first.title} on Bandcamp
+            </a>
+          </noscript>
+        </div>
+      </div>
+      <div class="featured__face featured__face--back" data-back inert>
+        <HarpStrings />
+      </div>
+    </div>
+  </div>
+
+  <div class="featured__foot">
+    <a class="featured__all" href="/recordings/">All albums →</a>
+    <button class="featured__btn featured__flip" type="button" data-flip aria-pressed="false" hidden>
+      <span class="featured__flip-icon" aria-hidden="true">↻</span>
+      <span data-flip-label>Play the harp</span>
+    </button>
+  </div>
+</figure>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-featured]');
+  if (root) {
+    type A = { id: string; name: string; title: string };
+    const albums: A[] = JSON.parse(root.dataset.albums!);
+    const slot = root.querySelector<HTMLElement>('[data-slot]')!;
+    const shuffle = root.querySelector<HTMLButtonElement>('[data-shuffle]')!;
+    const flip = root.querySelector<HTMLButtonElement>('[data-flip]')!;
+    const flipLabel = root.querySelector<HTMLElement>('[data-flip-label]')!;
+    const label = root.querySelector<HTMLElement>('[data-label]')!;
+    const front = root.querySelector<HTMLElement>('[data-front]')!;
+    const back = root.querySelector<HTMLElement>('[data-back]')!;
+    let current = -1;
+
+    const show = () => {
+      let i = Math.floor(Math.random() * albums.length);
+      if (albums.length > 1 && i === current) i = (i + 1) % albums.length;
+      current = i;
+      const a = albums[i];
+      const iframe = document.createElement('iframe');
+      iframe.className = 'featured__player';
+      iframe.title = `${a.title} by Magical Strings — Bandcamp player`;
+      iframe.src = `https://bandcamp.com/EmbeddedPlayer/album=${a.id}/size=large/bgcol=ffffff/linkcol=385600/transparent=true/`;
+      iframe.setAttribute('seamless', '');
+      slot.replaceChildren(iframe);
+    };
+
+    const setFlipped = (on: boolean) => {
+      root.classList.toggle('is-flipped', on);
+      flip.setAttribute('aria-pressed', String(on));
+      flipLabel.textContent = on ? 'Back to the album' : 'Play the harp';
+      label.textContent = on ? 'Play a Celtic harp' : 'From the record shelf';
+      shuffle.hidden = on;
+      front.inert = on;
+      back.inert = !on;
+    };
+
+    show();
+    shuffle.hidden = false;
+    flip.hidden = false;
+    shuffle.addEventListener('click', show);
+    flip.addEventListener('click', () => setFlipped(!root.classList.contains('is-flipped')));
+    // magicalstrings.com/#harp opens straight to the harp.
+    if (location.hash === '#harp') setFlipped(true);
+  }
+</script>
+
+<style lang="scss">
+  .featured {
+    width: 350px;
+    max-width: 100%;
+    margin-inline: auto;
+
+    &__head,
+    &__foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 4.4rem;
+    }
+
+    &__head {
+      margin-bottom: 1.2rem;
+    }
+
+    &__foot {
+      margin-top: 1.4rem;
+    }
+
+    &__label {
+      font-family: var(--font-celtic);
+      font-size: 1.5rem;
+      white-space: nowrap;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 4.4rem;
+      padding: 0.4rem 1.4rem;
+      border: 0.1rem solid rgba(201, 162, 39, 0.55);
+      border-radius: 99rem;
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--parchment);
+      font: 600 1.5rem/1 var(--font-body);
+      white-space: nowrap;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--forest-950);
+      }
+    }
+
+    &__flip-icon {
+      display: inline-block;
+      font-size: 1.8rem;
+      transition: transform 0.6s ease;
+    }
+    &__flip:hover &__flip-icon {
+      transform: rotate(180deg);
+    }
+
+    // ------------------------------------------------------ 3D flip --
+    &__scene {
+      perspective: 1600px;
+    }
+
+    &__card {
+      position: relative;
+      // Bandcamp's widget is laid out in CSS pixels, so its box is too.
+      height: 600px;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1);
+    }
+
+    &.is-flipped &__card {
+      transform: rotateY(180deg);
+    }
+
+    &__face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 0.15rem rgba(201, 162, 39, 0.6),
+        0 2rem 5rem rgba(0, 0, 0, 0.45);
+    }
+
+    &__face--front {
+      padding: 8px;
+      background: #fff;
+    }
+
+    &__face--back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(201, 162, 39, 0.16), transparent 65%),
+        linear-gradient(170deg, var(--forest-800), var(--forest-950));
+
+      // inner gilt frame
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0.8rem;
+        border: 0.1rem solid rgba(201, 162, 39, 0.45);
+        border-radius: 0.4rem;
+        pointer-events: none;
+      }
+    }
+
+    &__slot {
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    :global(.featured__player) {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    &__all {
+      font-weight: 600;
+      color: var(--gold-bright);
+
+      &:hover {
+        color: var(--parchment);
+      }
+    }
+  }
+
+  // No spinning for reduced-motion visitors: a quick cross-fade instead.
+  @media (prefers-reduced-motion: reduce) {
+    .featured__card,
+    .featured.is-flipped .featured__card {
+      transform: none;
+      transition: none;
+    }
+    .featured__face {
+      transition: opacity 0.25s;
+    }
+    .featured__face--back {
+      transform: none;
+      opacity: 0;
+    }
+    .featured.is-flipped .featured__face--back {
+      opacity: 1;
+    }
+    .featured.is-flipped .featured__face--front {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/open-sans';
+import '@fontsource/uncial-antiqua';
+import '../styles/global.scss';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Snowfall from '../components/Snowfall.astro';
+import ogPhoto from '../assets/MagicalStringsGroup_opt.jpg';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Magical Strings — spreading the joy of Celtic music since 1978. Concerts including the annual Celtic Yuletide, recordings, hand-built Celtic harps and hammered dulcimers, and harp classes.',
+} = Astro.props;
+
+const fullTitle = title
+  ? `${title} | Magical Strings`
+  : 'Magical Strings | The Joy of Celtic Music';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: ogPhoto, width: 1200, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#15260f" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Magical Strings" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/brand/wordmark-line.svg" as="image" type="image/svg+xml" />
+    <slot name="head" />
+
+    <script is:inline>
+      // Old React-era links (magicalstrings.com/#/events) → new real pages.
+      (function () {
+        var h = location.hash;
+        if (h.indexOf('#/') === 0) {
+          var map = {
+            events: '/concerts/',
+            recordings: '/recordings/',
+            classes: '/teaching/',
+            contact: '/contact/',
+          };
+          var key = h.slice(2).split(/[/?]/)[0];
+          location.replace(map[key] || '/');
+        }
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <Snowfall />
+
+    <script>
+      // 1) Fade sections in as they scroll into view.
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: '0px 0px -10% 0px' }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // 2) Keep schedules honest between rebuilds: hide performances that have
+      //    ended since the site was built, and events with nothing left.
+      const now = Date.now();
+      document.querySelectorAll<HTMLElement>('[data-ends-at]').forEach((el) => {
+        if (Number(el.dataset.endsAt) < now) el.hidden = true;
+      });
+      document.querySelectorAll<HTMLElement>('[data-event]').forEach((ev) => {
+        const left = ev.querySelectorAll('[data-ends-at]:not([hidden])');
+        if (left.length === 0) ev.hidden = true;
+      });
+      document.querySelectorAll<HTMLElement>('[data-event-group]').forEach((g) => {
+        if (!g.querySelector('[data-event]:not([hidden])')) g.hidden = true;
+      });
+      document.querySelectorAll<HTMLElement>('[data-next-list]').forEach((list) => {
+        const visible = list.querySelectorAll<HTMLElement>(':scope > [data-ends-at]:not([hidden])');
+        const limit = Number(list.dataset.nextList) || 1;
+        visible.forEach((el, i) => (el.hidden = i >= limit));
+      });
+      // Sections that only list upcoming shows disappear once all have passed.
+      document.querySelectorAll<HTMLElement>('[data-hide-if-empty]').forEach((el) => {
+        if (!el.querySelector('[data-ends-at]:not([hidden])')) el.hidden = true;
+      });
+      document.querySelectorAll<HTMLElement>('[data-empty-when]').forEach((msg) => {
+        const sel = msg.dataset.emptyWhen!;
+        const any = document.querySelector(`${sel}:not([hidden])`);
+        msg.hidden = Boolean(any);
+      });
+    </script>
+  </body>
+</html>

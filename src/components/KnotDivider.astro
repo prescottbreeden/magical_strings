@@ -1,0 +1,47 @@
+---
+import Brand from './Brand.astro';
+
+interface Props {
+  tone?: 'light' | 'dark';
+}
+const { tone = 'light' } = Astro.props;
+---
+
+<div class:list={['knot-divider', `knot-divider--${tone}`]} role="presentation">
+  <span class="knot-divider__rule"></span>
+  <Brand name="triquetra" class="knot-divider__knot" />
+  <span class="knot-divider__rule"></span>
+</div>
+
+<style lang="scss">
+  .knot-divider {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    max-width: 48rem;
+    margin: 0 auto;
+    color: var(--forest-800);
+    --knot-fill: var(--gold);
+
+    &--dark {
+      color: var(--forest-950);
+    }
+
+    &__rule {
+      flex: 1;
+      height: 0.2rem;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold) 30%,
+        var(--gold) 70%,
+        transparent
+      );
+    }
+
+    :global(.knot-divider__knot) {
+      width: 4.4rem;
+      flex: none;
+    }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import photo from '../assets/ms_events.jpg';
+---
+
+<Base title="Contact" description="Get in touch with Magical Strings — concerts, classes, harps and dulcimers.">
+  <div class="page-head container">
+    <span class="eyebrow">We'd love to hear from you</span>
+    <h1>Contact Us</h1>
+  </div>
+
+  <div class="container contact">
+    <figure class="contact__photo" data-reveal>
+      <Picture
+        src={photo}
+        alt="Philip Boulding on button accordion and Pam Boulding on concertina, beside a Celtic harp"
+        formats={['avif', 'webp']}
+        width={800}
+        sizes="(max-width: 900px) 100vw, 45vw"
+        priority
+      />
+    </figure>
+
+    <div class="contact__card" data-reveal>
+      <Brand name="triquetra" class="contact__knot" />
+      <h2>Write to Philip &amp; Pam</h2>
+      <p>
+        Questions about concerts, Celtic Yuletide, the School of Magical Strings,
+        or our hand-built harps and hammered dulcimers — email is the best way to
+        reach us.
+      </p>
+      <a class="btn contact__email" href="mailto:info@magicalstrings.com">
+        info@magicalstrings.com
+      </a>
+
+      <h3>Follow along</h3>
+      <ul class="contact__social">
+        <li>
+          <a class="btn btn--ghost btn--small" href="https://www.youtube.com/c/MagicalStrings-harp/featured" target="_blank" rel="noopener">YouTube</a>
+        </li>
+        <li>
+          <a class="btn btn--ghost btn--small" href="https://www.facebook.com/MagicalStrings" target="_blank" rel="noopener">Facebook</a>
+        </li>
+        <li>
+          <a class="btn btn--ghost btn--small" href="https://magicalstrings.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @include respond(tab-port) {
+      grid-template-columns: 1fr;
+    }
+
+    &__photo :global(img) {
+      width: 100%;
+      border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 30% 30% var(--radius-lg) var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+      border: 0.6rem solid #fffdf7;
+    }
+
+    &__card {
+      position: relative;
+      padding: 4rem;
+      border-radius: var(--radius-lg);
+      background: #fffdf7;
+      box-shadow: var(--shadow);
+
+      h2 {
+        margin-bottom: 1.2rem;
+      }
+      h3 {
+        margin: 3.2rem 0 1.2rem;
+        font-size: 2.2rem;
+      }
+    }
+
+    :global(.contact__knot) {
+      position: absolute;
+      top: 2.4rem;
+      right: 2.4rem;
+      width: 5.6rem;
+      color: var(--forest-800);
+      --knot-fill: var(--gold);
+      opacity: 0.9;
+    }
+
+    &__email {
+      margin-top: 2.4rem;
+      font-size: 2rem;
+      word-break: break-all;
+    }
+
+    &__social {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  }
+</style>

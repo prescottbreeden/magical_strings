@@ -1,0 +1,146 @@
+---
+import Brand from './Brand.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__border" aria-hidden="true"></div>
+  <div class="site-footer__inner container">
+    <div class="site-footer__brand">
+      <Brand name="wordmark-stack" class="site-footer__wordmark" label="Magical Strings" />
+      <p class="site-footer__motto">The Joy of Celtic Music</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Explore</h2>
+      <ul>
+        <li><a href="/concerts/">Upcoming concerts</a></li>
+        <li><a href="/concerts/past/">Past concerts &amp; events</a></li>
+        <li><a href="/recordings/">Recordings</a></li>
+        <li><a href="/teaching/">Teaching</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Say hello</h2>
+      <ul>
+        <li><a href="mailto:info@magicalstrings.com">info@magicalstrings.com</a></li>
+        <li>
+          <a href="https://www.youtube.com/c/MagicalStrings-harp/featured" rel="noopener" target="_blank">
+            YouTube
+          </a>
+        </li>
+        <li>
+          <a href="https://www.facebook.com/MagicalStrings" rel="noopener" target="_blank">Facebook</a>
+        </li>
+        <li>
+          <a href="https://magicalstrings.bandcamp.com" rel="noopener" target="_blank">Bandcamp</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col site-footer__donate">
+      <h2 class="site-footer__heading">Support the music</h2>
+      <p>Your gift helps keep Celtic Yuletide and the music going.</p>
+      <form action="https://www.paypal.com/donate" method="post" target="_top">
+        <input type="hidden" name="hosted_button_id" value="HX24WQ9GWN6ZS" />
+        <button type="submit" class="btn btn--small">Donate with PayPal</button>
+      </form>
+    </div>
+  </div>
+  <p class="site-footer__legal container">
+    Magical Strings &copy; 1978–{year} · Philip &amp; Pam Boulding · Magic Hill, by the Puget Sound
+  </p>
+</footer>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .site-footer {
+    position: relative;
+    margin-top: 8rem;
+    background: var(--forest-900);
+    color: rgba(248, 243, 230, 0.86);
+    font-size: 1.7rem;
+
+    // Interlaced band along the top edge, drawn with CSS so it repeats cleanly.
+    &__border {
+      height: 1.6rem;
+      background:
+        radial-gradient(circle at 50% 100%, transparent 0.55rem, var(--gold) 0.6rem, var(--gold) 0.85rem, transparent 0.9rem) 0 0 / 2.4rem 1.6rem repeat-x,
+        radial-gradient(circle at 50% 0%, transparent 0.55rem, var(--gold) 0.6rem, var(--gold) 0.85rem, transparent 0.9rem) 1.2rem 0 / 2.4rem 1.6rem repeat-x,
+        var(--forest-900);
+      opacity: 0.9;
+    }
+
+    &__inner {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+      gap: 4rem;
+      padding-block: 6rem 4rem;
+
+      @include respond(tab-med) {
+        grid-template-columns: 1fr 1fr;
+      }
+      @include respond(phone) {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    &__brand {
+      color: var(--gold);
+      @include respond(phone) {
+        display: grid;
+        justify-items: center;
+      }
+    }
+
+    :global(.site-footer__wordmark) {
+      width: 20rem;
+    }
+
+    &__motto {
+      margin-top: 1rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--parchment-2);
+    }
+
+    &__heading {
+      font-family: var(--font-celtic);
+      font-weight: 400;
+      font-size: 1.9rem;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    a {
+      color: var(--parchment);
+      text-decoration-color: rgba(201, 162, 39, 0.5);
+      &:hover {
+        color: var(--gold-bright);
+      }
+    }
+
+    &__donate p {
+      margin-bottom: 1.6rem;
+    }
+
+    &__legal {
+      padding-block: 2rem 3rem;
+      border-top: 0.1rem solid rgba(201, 162, 39, 0.2);
+      font-size: 1.5rem;
+      color: rgba(248, 243, 230, 0.7);
+      text-align: center;
+    }
+  }
+</style>

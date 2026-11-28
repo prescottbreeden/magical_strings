@@ -1,0 +1,75 @@
+name = "gallery"
+
+# Landing-page photo strip ("Scenes from Celtic Yuletide").
+# Photos live in src/assets/events/. Order here = order on the page.
+# slide_1 is used on the home page Concerts card, so it is not repeated here.
+
+[[photo]]
+src = "slides/slide_10.jpg"
+alt = "Pam and Philip Boulding leading the audience processional with harp and dulcimer"
+caption = "Pam and Philip Boulding lead the processional, inviting the audience into the Yuletide celebration. (2018)"
+
+[[photo]]
+src = "slides/slide_0.jpg"
+alt = "Philip Boulding playing guitar on stage, harp beside him"
+caption = "Philip Boulding bringing summer warmth to a Celtic Yuletide. (2018)"
+
+[[photo]]
+src = "slides/slide_8.jpg"
+alt = "Philip Boulding playing Irish whistle beside harp"
+caption = "Philip Boulding’s whistle solo evokes the winter landscape in sound. (2018)"
+
+[[photo]]
+src = "slides/slide_2.jpg"
+alt = "Colm McCarthaigh playing acoustic guitar under warm stage lights"
+caption = "Colm McCarthaigh’s guitar solo brings heart from Dublin to the Yuletide soundscape. (2018)"
+
+[[photo]]
+src = "slides/slide_9.jpg"
+alt = "Brittany Breeden leading the fiddle section with Geoff Williams and Jocelyn Pettit"
+caption = "Brittany Breeden leads the fiddlers alongside Geoff Williams and Jocelyn Pettit in a lively reel. (2018)"
+
+[[photo]]
+src = "slides/slide_3.jpg"
+alt = "Rowan Williams performing Irish dance on stage"
+caption = "Rowan Williams captivates the audience with traditional Irish step dance. (2018)"
+
+[[photo]]
+src = "slides/slide_4.jpg"
+alt = "Hayden Williams and Cadence Jerrell, two young dancers, holding hands mid-step"
+caption = "Young dancers Hayden Williams and Cadence Jerrell bring charm and joy to the Yuletide stage. (2018)"
+
+[[photo]]
+src = "slides/slide_5.jpg"
+alt = "Hayden Williams playing glockenspiel in performance"
+caption = "Hayden Williams adds a bright sparkle to the music on glockenspiel. (2018)"
+
+[[photo]]
+src = "slides/slide_6.jpg"
+alt = "Matt Jerrell playing drums with baby Aislinn in his lap"
+caption = "A heartwarming moment as Matt Jerrell keeps rhythm with baby Aislinn on stage. (2018)"
+
+[[photo]]
+src = "slides/slide_7.jpg"
+alt = "Morgan Williams playing Irish whistle at microphone"
+caption = "Morgan Williams’ whistle carries the soaring voice of Celtic tradition. (2018)"
+
+[[photo]]
+src = "slides/slide_11.jpg"
+alt = "Tara Academy Irish Dancers performing in traditional costumes"
+caption = "The Tara Academy dancers light up the stage with vibrant Irish step dancing. (2018)"
+
+[[photo]]
+src = "slides/slide_12.jpg"
+alt = "Group of Tara Academy Irish Dancers mid-performance"
+caption = "Dancers from the Tara Academy showcase the athleticism and grace of Irish tradition. (2018)"
+
+[[photo]]
+src = "slides/slide_13.jpg"
+alt = "Brenin Williams juggling during performance"
+caption = "Brenin Williams delights the audience with a dazzling juggling routine. (2018)"
+
+[[photo]]
+src = "slides/slide_14.jpg"
+alt = "Prescott Breeden leading the audience in a holiday sing-along"
+caption = "Prescott Breeden leads a joyful sing-along to close the Celtic Yuletide evening. (2018)"

@@ -1,0 +1,550 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import FeaturedAlbum from '../components/FeaturedAlbum.astro';
+import KnotDivider from '../components/KnotDivider.astro';
+import PerformanceStub from '../components/PerformanceStub.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import { albums, events, gallery, nextPerformances } from '../lib/data';
+import { displayTime, formatLongDate } from '../lib/schedule';
+
+import groupPhoto from '../assets/MagicalStringsGroup_opt.jpg';
+import playing from '../assets/ms_events.jpg';
+import dulcimer from '../assets/events/slides/slide_1.jpg';
+import fairyWind from '../assets/fairy_wind_cover.jpg';
+import harps from '../assets/philip_harps_opt.jpg';
+
+const upcoming = nextPerformances(8);
+
+const yuletideNumber = Math.max(
+  0,
+  ...events.map((e) => Number(e.title.match(/(\d+)(?:st|nd|rd|th) Annual Celtic Yuletide/)?.[1] ?? 0))
+);
+
+const doors = [
+  {
+    href: '/concerts/',
+    title: 'Concerts',
+    text: 'Celtic Yuletide, St. Patrick’s celebrations and intimate evenings of harp and dulcimer.',
+    img: dulcimer,
+    alt: 'Pam Boulding at the hammered dulcimer while Philip speaks, at Celtic Yuletide',
+    cta: 'See upcoming shows',
+  },
+  {
+    href: '/recordings/',
+    title: 'Recordings',
+    text: 'Traditional tunes, original compositions and world-music colors, on harps and dulcimers built by hand.',
+    img: fairyWind,
+    alt: 'Album cover of Fairy Wind: a stone dolmen at sunset under a dramatic sky',
+    imgClass: 'door__img--cover',
+    cta: 'Listen now',
+  },
+  {
+    href: '/teaching/',
+    title: 'Teaching',
+    text: 'Private lessons, Magic Hill Harp Camp and the School of Magical Strings — passing the music on.',
+    img: harps,
+    alt: 'Philip Boulding among the harps he built',
+    cta: 'A life of teaching',
+  },
+];
+---
+
+<Base>
+  <!-- ============================================================ hero -->
+  <section class="hero">
+    <div class="hero__inner container">
+      <div class="hero__copy">
+        <span class="eyebrow hero__eyebrow">From Magic Hill, by the Puget Sound</span>
+        <h1 class="hero__title">
+          The <em>joy</em> of Celtic music
+        </h1>
+        <p class="hero__lede">
+          Philip and Pam Boulding have shared the joy of Celtic music since 1978 —
+          along with their children, grandchildren and friends.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn" href="/concerts/">Concerts &amp; tickets</a>
+          <a class="btn btn--ghost hero__ghost" href="/recordings/">Listen to our albums</a>
+        </div>
+
+        {
+          upcoming.length > 0 && (
+            <div class="next" data-next-list="1" data-hide-if-empty>
+              {upcoming.map((p) => (
+                <a class="next__card" href={`/concerts/#${p.eventKey}`} data-ends-at={p.end.getTime()}>
+                  <span class="next__label">Next performance</span>
+                  <span class="next__title">{p.eventTitle}</span>
+                  <span class="next__when">
+                    {formatLongDate(p.start)} · {displayTime(p.time)}
+                  </span>
+                  <span class="next__where">
+                    {p.venue}, {p.location}
+                  </span>
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+      <div class="hero__album">
+        <FeaturedAlbum />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== photo band -->
+  <figure class="band container" data-reveal>
+    <Picture
+      src={groupPhoto}
+      alt="The extended Magical Strings family with harp, hammered dulcimer, fiddle, whistle and drums"
+      formats={['avif', 'webp']}
+      width={1600}
+      sizes="(max-width: 1200px) 100vw, 120rem"
+      priority
+    />
+    <figcaption>The Magical Strings Yuletide family</figcaption>
+  </figure>
+
+  <!-- ====================================================== coming up -->
+  {
+    upcoming.length > 0 && (
+      <section class="section container coming" data-reveal data-hide-if-empty>
+        <div class="coming__head">
+          <div>
+            <span class="eyebrow">Coming up</span>
+            <h2>Join us at a concert</h2>
+          </div>
+          <a class="btn btn--ghost" href="/concerts/">All concerts</a>
+        </div>
+        <div class="coming__list" data-next-list="3">
+          {upcoming.map((p) => (
+            <PerformanceStub p={p} showEvent />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <KnotDivider />
+
+  <!-- ========================================================== about -->
+  <section class="section container about">
+    <div class="about__text" data-reveal>
+      <span class="eyebrow">Our story</span>
+      <h2>About Magical Strings</h2>
+      <p class="about__p dropcap">
+        Founded by Pam and Philip Boulding, Magical Strings has been sharing the
+        joy of Celtic music and dance in the lives of people around the United
+        States and abroad since 1978. They have recorded {albums.length} albums
+        encompassing traditional Celtic arrangements, original compositions and
+        subtle world music influences, performing on their own crafted Celtic
+        harps and hammered dulcimers, augmented with pennywhistles, button
+        accordion, concertina and more.
+      </p>
+      <p class="about__p">
+        They have toured and collaborated with notable artists such as
+        singer/songwriter Dan Fogelberg and slack-key guitarist Keola Beamer.
+        When not on the road, Philip and Pam teach, build instruments, compose,
+        and seem to have boundless energy for their creative life which is
+        nurtured at their home, Magic Hill, on a beautiful farm by the Puget
+        Sound.
+      </p>
+    </div>
+    <figure class="about__photo" data-reveal>
+      <Picture
+        src={playing}
+        alt="Philip Boulding on button accordion and Pam Boulding lifting a concertina, beside a Celtic harp"
+        formats={['avif', 'webp']}
+        width={900}
+        sizes="(max-width: 900px) 100vw, 45vw"
+      />
+    </figure>
+  </section>
+
+  <!-- ======================================================== gallery -->
+  <section class="gallery" aria-labelledby="gallery-title">
+    <div class="container gallery__head" data-reveal>
+      <span class="eyebrow">Celtic Yuletide</span>
+      <h2 id="gallery-title">Scenes from the stage</h2>
+    </div>
+    <PhotoStrip images={gallery} label="Photos from Celtic Yuletide" />
+  </section>
+
+  <!-- ===================================================== milestones -->
+  <section class="milestones" aria-label="Milestones">
+    <ul class="milestones__list container">
+      <li data-reveal><strong>1978</strong><span>founded at Magic Hill</span></li>
+      <li data-reveal><strong>{albums.length}</strong><span>albums recorded</span></li>
+      {
+        yuletideNumber > 0 && (
+          <li data-reveal>
+            <strong>{yuletideNumber}<sup>th</sup></strong>
+            <span>Celtic Yuletide</span>
+          </li>
+        )
+      }
+    </ul>
+  </section>
+
+  <!-- ========================================================== doors -->
+  <section class="section container">
+    <div class="doors">
+      {
+        doors.map((d) => (
+          <a class="door" href={d.href} data-reveal>
+            <div class:list={['door__img', d.imgClass]}>
+              <Picture
+                src={d.img}
+                alt={d.alt}
+                formats={['avif', 'webp']}
+                width={600}
+                sizes="(max-width: 900px) 100vw, 33vw"
+              />
+            </div>
+            <div class="door__body">
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
+              <span class="door__cta">{d.cta} →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  // ------------------------------------------------------------- hero --
+  .hero {
+    position: relative;
+    color: var(--parchment);
+    background:
+      radial-gradient(ellipse at 75% 30%, rgba(201, 162, 39, 0.18), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(115, 140, 49, 0.25), transparent 50%),
+      linear-gradient(160deg, var(--forest-800), var(--forest-950));
+    padding-block: clamp(5rem, 8vw, 9rem) clamp(14rem, 18vw, 22rem);
+    overflow: hidden;
+
+    // faint interlace pattern
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0 0, transparent 2.3rem, rgba(201, 162, 39, 0.07) 2.4rem, rgba(201, 162, 39, 0.07) 2.6rem, transparent 2.7rem) 0 0 / 5rem 5rem,
+        radial-gradient(circle at 100% 100%, transparent 2.3rem, rgba(201, 162, 39, 0.07) 2.4rem, rgba(201, 162, 39, 0.07) 2.6rem, transparent 2.7rem) 0 0 / 5rem 5rem;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+      pointer-events: none;
+    }
+
+    &__inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+
+      @include respond(tab-port) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__eyebrow {
+      color: var(--gold-bright);
+    }
+
+    &__title {
+      color: var(--parchment);
+      font-weight: 500;
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+
+      em {
+        color: var(--gold-bright);
+        font-style: italic;
+      }
+    }
+
+    &__lede {
+      margin-top: 2rem;
+      max-width: 48ch;
+      font-size: 2.1rem;
+      color: rgba(248, 243, 230, 0.88);
+    }
+
+    &__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 3.2rem;
+    }
+
+    &__ghost {
+      --btn-ghost-fg: var(--parchment);
+      &:hover {
+        color: var(--forest-950);
+      }
+    }
+
+    &__album {
+      justify-self: center;
+      width: 100%;
+    }
+  }
+
+  .next {
+    margin-top: 3.6rem;
+
+    &__card {
+      display: grid;
+      gap: 0.2rem;
+      max-width: 52rem;
+      padding: 1.8rem 2.2rem;
+      border-radius: var(--radius);
+      border: 0.1rem solid rgba(201, 162, 39, 0.45);
+      border-left: 0.5rem solid var(--gold);
+      background: rgba(0, 0, 0, 0.22);
+      color: var(--parchment);
+      text-decoration: none;
+      transition: background 0.2s;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.35);
+        color: var(--parchment);
+      }
+    }
+
+    &__label {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    &__title {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 600;
+    }
+    &__when {
+      font-weight: 600;
+    }
+    &__where {
+      font-size: 1.7rem;
+      opacity: 0.85;
+    }
+  }
+
+  // ------------------------------------------------------- photo band --
+  .band {
+    position: relative;
+    margin-top: clamp(-18rem, -14vw, -10rem);
+
+    :global(img) {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 0.8rem solid #fffdf7;
+      box-shadow: var(--shadow-lift);
+    }
+
+    figcaption {
+      margin-top: 1.2rem;
+      text-align: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+  }
+
+  // -------------------------------------------------------- coming up --
+  .coming {
+    &__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    &__list {
+      display: grid;
+      gap: 1.8rem;
+    }
+  }
+
+  // ------------------------------------------------------------ about --
+  .about {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: center;
+
+    @include respond(tab-port) {
+      grid-template-columns: 1fr;
+    }
+
+    h2 {
+      margin-bottom: 2.4rem;
+    }
+
+    &__p {
+      max-width: 62ch;
+      & + & {
+        margin-top: 1.4rem;
+      }
+    }
+
+    &__photo :global(img) {
+      width: 100%;
+      border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 28% 28% var(--radius-lg) var(--radius-lg);
+      border: 0.6rem solid #fffdf7;
+      box-shadow:
+        0 0 0 0.2rem var(--gold),
+        var(--shadow-lift);
+    }
+  }
+
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-celtic);
+    font-size: 7.2rem;
+    line-height: 0.85;
+    padding: 0.8rem 1.2rem 0 0;
+    color: var(--green);
+    text-shadow: 0.25rem 0.25rem 0 var(--gold);
+  }
+
+  // ---------------------------------------------------------- gallery --
+  .gallery {
+    padding-bottom: clamp(5rem, 8vw, 9rem);
+
+    &__head {
+      margin-bottom: 2.4rem;
+    }
+  }
+
+  // ------------------------------------------------------- milestones --
+  .milestones {
+    background: var(--forest-900);
+    color: var(--parchment);
+    padding-block: 5rem;
+    box-shadow:
+      inset 0 0.5rem 0 var(--gold),
+      inset 0 -0.5rem 0 var(--gold);
+
+    &__list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem 4rem;
+      text-align: center;
+    }
+
+    // Fixed-width items so a wrapped last row stays centered.
+    li {
+      flex: 0 1 24rem;
+      display: grid;
+      align-content: start;
+      gap: 0.4rem;
+    }
+
+    strong {
+      font-family: var(--font-display);
+      font-size: clamp(4.4rem, 3rem + 3vw, 6.4rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--gold-bright);
+      sup {
+        font-size: 0.45em;
+      }
+    }
+
+    span {
+      font-family: var(--font-celtic);
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  // ------------------------------------------------------------ doors --
+  .doors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+
+    @include respond(tab-port) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .door {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #fffdf7;
+    box-shadow: var(--shadow);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.3s,
+      box-shadow 0.3s;
+
+    &:hover {
+      transform: translateY(-0.6rem);
+      box-shadow: var(--shadow-lift);
+      color: inherit;
+    }
+
+    &__img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      :global(picture) {
+        display: block;
+        height: 100%;
+      }
+      :global(img) {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+        transition: transform 0.8s ease;
+      }
+    }
+
+    // Square album cover: keep the title and the dolmen in frame.
+    &__img--cover :global(img) {
+      object-position: center 40%;
+    }
+
+    &:hover &__img :global(img) {
+      transform: scale(1.05);
+    }
+
+    &__body {
+      padding: 2.4rem 2.6rem 2.8rem;
+      display: grid;
+      gap: 1rem;
+
+      p {
+        color: var(--ink-soft);
+      }
+    }
+
+    &__cta {
+      font-weight: 700;
+      color: var(--green);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .door:hover,
+    .door:hover .door__img :global(img) {
+      transform: none;
+    }
+  }
+</style>

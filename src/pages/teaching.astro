@@ -1,0 +1,242 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import KnotDivider from '../components/KnotDivider.astro';
+import philip from '../assets/philip_harps_opt.jpg';
+import dulcimer from '../assets/events/slides/slide_1.jpg';
+
+const chapters = [
+  {
+    title: 'Private lessons',
+    text: 'One-on-one lessons on Celtic harp and hammered dulcimer. Philip also recorded a beginner’s instructional video, Magic of the Celtic Harp.',
+  },
+  {
+    title: 'Magic Hill Harp Camp',
+    text: 'Summer weekends of instruction, practice and tunes — with the Fire Circle as a camp tradition. From 2020 the camp moved online as the Virtual Magic Hill Harp Camp.',
+    link: { href: '/concerts/past/', label: 'Past harp camps in the archive' },
+  },
+  {
+    title: 'School of Magical Strings',
+    text: 'Multi-week online terms exploring repertoire and improvisation — including “The Healing Mystery of Music,” on playing the harp as a source of comfort and healing.',
+  },
+];
+---
+
+<Base
+  title="Teaching"
+  description="Private lessons, Magic Hill Harp Camp and the School of Magical Strings — Philip and Pam Boulding’s life of teaching Celtic harp and hammered dulcimer."
+>
+  <div class="page-head container">
+    <span class="eyebrow">Passing on the music</span>
+    <h1>A Life of Teaching</h1>
+    <p class="lede">
+      Alongside the concerts and recordings, teaching has always been part of
+      the Magical Strings story — sharing not just the music, but how to make it.
+    </p>
+  </div>
+
+  <div class="container intro">
+    <figure class="intro__photo" data-reveal>
+      <Picture
+        src={philip}
+        alt="Philip Boulding standing among the Celtic harps he built"
+        formats={['avif', 'webp']}
+        width={900}
+        sizes="(max-width: 900px) 100vw, 55vw"
+        priority
+      />
+    </figure>
+    <div class="intro__text prose" data-reveal>
+      <p class="dropcap">
+        From Magic Hill, where their harps and dulcimers are built, to private
+        lessons, summer camps and online classrooms, Philip and Pam have spent
+        their lives helping others discover the joy of Celtic music.
+      </p>
+      <p>
+        Beginners picking out their first tune and seasoned players exploring
+        new repertoire have all found a place — whether one-on-one, at Harp Camp,
+        or in the School of Magical Strings.
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <KnotDivider />
+    <ol class="chapters">
+      {
+        chapters.map((c, i) => (
+          <li class="chapter" data-reveal>
+            <span class="chapter__num" aria-hidden="true">{['i', 'ii', 'iii'][i]}</span>
+            <h2 class="chapter__title">{c.title}</h2>
+            <p>{c.text}</p>
+            {c.link && (
+              <a class="chapter__link" href={c.link.href}>
+                {c.link.label} →
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+
+    <aside class="inquire" data-reveal>
+      <div class="inquire__photo">
+        <Picture
+          src={dulcimer}
+          alt="Pam Boulding at the hammered dulcimer while Philip speaks"
+          formats={['avif', 'webp']}
+          width={600}
+          sizes="(max-width: 900px) 100vw, 40vw"
+        />
+      </div>
+      <div class="inquire__body">
+        <Brand name="triquetra" class="inquire__knot" />
+        <h2>Inspired to play?</h2>
+        <p>
+          Philip and Pam always enjoy hearing from fellow musicians and curious
+          beginners. If you’d like to ask about lessons, instruments, or where
+          to start, send a note.
+        </p>
+        <a
+          class="btn btn--ghost"
+          href="mailto:info@magicalstrings.com?subject=Lessons%20inquiry%20from%20the%20website"
+        >
+          Write to Philip &amp; Pam
+        </a>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .intro {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-bottom: 6rem;
+
+    @include respond(tab-port) {
+      grid-template-columns: 1fr;
+    }
+
+    &__photo :global(img) {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-celtic);
+    font-size: 7.2rem;
+    line-height: 0.85;
+    padding: 0.8rem 1.2rem 0 0;
+    color: var(--green);
+    text-shadow: 0.25rem 0.25rem 0 var(--gold);
+  }
+
+  .chapters {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin: 5rem 0 8rem;
+
+    @include respond(tab-port) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .chapter {
+    position: relative;
+    padding: 3.6rem 3rem 3rem;
+    border-radius: var(--radius-lg);
+    background: #fffdf7;
+    box-shadow: var(--shadow);
+    border-top: 0.4rem solid var(--gold);
+
+    &__num {
+      display: block;
+      font-family: var(--font-celtic);
+      font-size: 2.4rem;
+      color: var(--gold-ink);
+      margin-bottom: 0.4rem;
+    }
+
+    &__title {
+      font-size: 2.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    p {
+      color: var(--ink-soft);
+    }
+
+    &__link {
+      display: inline-block;
+      margin-top: 1.4rem;
+      font-weight: 600;
+    }
+  }
+
+  .inquire {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--forest-900);
+    color: var(--parchment);
+    box-shadow: var(--shadow-lift);
+
+    @include respond(tab-port) {
+      grid-template-columns: 1fr;
+    }
+
+    &__photo :global(img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 28rem;
+    }
+
+    &__body {
+      position: relative;
+      padding: 4.8rem;
+      align-self: center;
+
+      h2 {
+        color: var(--parchment);
+        margin-bottom: 1.4rem;
+      }
+
+      p {
+        margin-bottom: 2.4rem;
+        color: rgba(248, 243, 230, 0.88);
+        max-width: 48ch;
+      }
+
+      .btn {
+        --btn-ghost-fg: var(--parchment);
+        &:hover {
+          color: var(--forest-950);
+          background: var(--gold);
+          border-color: var(--gold);
+        }
+      }
+    }
+
+    :global(.inquire__knot) {
+      position: absolute;
+      top: 2.4rem;
+      right: 2.4rem;
+      width: 5.2rem;
+      color: var(--forest-950);
+      --knot-fill: var(--gold);
+    }
+  }
+</style>

@@ -1,0 +1,202 @@
+---
+import Base from '../../layouts/Base.astro';
+import DateTile from '../../components/DateTile.astro';
+import { KIND_LABEL, pastEvents } from '../../lib/data';
+import { displayTime } from '../../lib/schedule';
+
+const events = pastEvents();
+const byYear = new Map<string, typeof events>();
+for (const e of events) {
+  const y = String(e.lastEnd.getFullYear());
+  byYear.set(y, [...(byYear.get(y) ?? []), e]);
+}
+---
+
+<Base
+  title="Past Concerts & Events"
+  description="A look back at Magical Strings concerts, Celtic Yuletide celebrations and harp camps."
+>
+  <div class="page-head container">
+    <span class="eyebrow">From the archive</span>
+    <h1>Past Concerts &amp; Events</h1>
+    <p class="lede">
+      A look back at the concerts, Yuletide celebrations and harp camps of
+      recent years. For upcoming shows, see <a href="/concerts/">Concerts &amp;
+      Tickets</a>.
+    </p>
+  </div>
+
+  <div class="container archive">
+    <nav class="archive__years" aria-label="Jump to year">
+      {[...byYear.keys()].map((y) => <a href={`#y${y}`}>{y}</a>)}
+    </nav>
+
+    {
+      [...byYear.entries()].map(([year, list]) => (
+        <section class="archive__year" id={`y${year}`} aria-labelledby={`h${year}`}>
+          <h2 id={`h${year}`} class="archive__year-title">{year}</h2>
+          {list.map((e) => (
+            <details class="past" id={e.key}>
+              <summary>
+                <DateTile date={e.firstStart} size="sm" />
+                <span class="past__title">
+                  {e.kind !== 'concert' && <span class="past__kind">{KIND_LABEL[e.kind]}</span>}
+                  {e.title}
+                </span>
+                <span class="past__count">
+                  {e.performances.length} {e.performances.length === 1 ? 'date' : 'dates'}
+                </span>
+              </summary>
+              <div class="past__body">
+                {e.description[0] && <p class="past__desc">{e.description[0]}</p>}
+                <ul class="past__list">
+                  {e.performances.map((p) => (
+                    <li>
+                      <strong>
+                        {p.start.toLocaleDateString('en-US', {
+                          timeZone: 'America/Los_Angeles',
+                          weekday: 'short',
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </strong>{' '}
+                      · {displayTime(p.time)} · {p.venue}, {p.location}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style lang="scss">
+  @use '../../styles/mixins' as *;
+
+  .archive {
+    max-width: 96rem;
+
+    &__years {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 4rem;
+
+      a {
+        min-height: 4.4rem;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.4rem 1.8rem;
+        border-radius: 99rem;
+        border: 0.15rem solid rgba(122, 90, 0, 0.3);
+        text-decoration: none;
+        font-weight: 600;
+        &:hover {
+          background: var(--forest-800);
+          color: var(--parchment);
+          border-color: var(--forest-800);
+        }
+      }
+    }
+
+    &__year {
+      margin-bottom: 4rem;
+      scroll-margin-top: 2rem;
+    }
+
+    &__year-title {
+      font-family: var(--font-celtic);
+      font-weight: 400;
+      color: var(--gold-ink);
+      font-size: 3.2rem;
+      border-bottom: 0.2rem solid var(--gold);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.6rem;
+    }
+  }
+
+  .past {
+    border-bottom: 0.1rem solid rgba(122, 90, 0, 0.15);
+
+    summary {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.4rem 0;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      @include respond(phone) {
+        grid-template-columns: auto 1fr;
+      }
+    }
+
+    &__title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--forest-900);
+    }
+
+    &__kind {
+      display: inline-block;
+      margin-right: 1rem;
+      padding: 0.2rem 1rem;
+      border-radius: 99rem;
+      background: var(--walnut);
+      color: var(--parchment);
+      font-family: var(--font-body);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      vertical-align: 0.3em;
+    }
+
+    &__count {
+      font-size: 1.5rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+
+      &::after {
+        content: ' ▾';
+      }
+      @include respond(phone) {
+        display: none;
+      }
+    }
+
+    &[open] &__count::after {
+      content: ' ▴';
+    }
+
+    &__body {
+      padding: 0 0 2.4rem 8.8rem;
+      @include respond(phone) {
+        padding-left: 0;
+      }
+    }
+
+    &__desc {
+      max-width: 68ch;
+      margin-bottom: 1.4rem;
+      color: var(--ink-soft);
+    }
+
+    &__list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 1.7rem;
+    }
+  }
+</style>

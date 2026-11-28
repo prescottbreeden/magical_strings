@@ -1,0 +1,226 @@
+---
+import DateTile from './DateTile.astro';
+import type { Performance } from '../lib/data';
+import { displayTime, formatLongDate } from '../lib/schedule';
+
+interface Props {
+  p: Performance;
+  past?: boolean;
+  showEvent?: boolean;
+}
+const { p, past = false, showEvent = false } = Astro.props;
+
+type Cta =
+  | { kind: 'none' }
+  | { kind: 'soon' }
+  | { kind: 'offline' }
+  | { kind: 'soldout' }
+  | { kind: 'link'; href: string; label: string };
+
+const cta: Cta = (() => {
+  if (!p.callToAction) return { kind: 'none' };
+  if (p.soldout && !p.fair) return { kind: 'soldout' };
+  if (!p.ticketLink) return { kind: 'soon' };
+  if (p.ticketLink === 'special') return { kind: 'offline' };
+  return { kind: 'link', href: p.ticketLink, label: p.callToAction };
+})();
+---
+
+<article
+  class:list={['stub', { 'stub--past': past }]}
+  data-ends-at={past ? undefined : p.end.getTime()}
+>
+  <DateTile date={p.start} />
+  <div class="stub__body">
+    {showEvent && <p class="stub__event">{p.eventTitle}</p>}
+    <h4 class="stub__venue">{p.venue}</h4>
+    <p class="stub__meta">
+      <span>{p.location}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={p.start.toISOString()}>
+        <span class="visually-hidden">{formatLongDate(p.start)}, </span>
+        {displayTime(p.time)}
+      </time>
+      {
+        p.googleMaps && (
+          <>
+            <span aria-hidden="true">·</span>
+            <a href={p.googleMaps} target="_blank" rel="noopener">
+              Directions<span class="visually-hidden"> to {p.venue}</span>
+            </a>
+          </>
+        )
+      }
+    </p>
+    {p.ticketInfo && <p class="stub__info">{p.ticketInfo}</p>}
+    {p.note && <p class="stub__note">{p.note}</p>}
+  </div>
+  {
+    !past && (
+      <div class="stub__actions">
+        {cta.kind === 'link' && (
+          <a class="btn btn--small" href={cta.href} target="_blank" rel="noopener">
+            {cta.label}
+            <span class="visually-hidden"> for {p.venue} on {formatLongDate(p.start)}</span>
+          </a>
+        )}
+        {cta.kind === 'soon' && <span class="stub__badge">Tickets coming soon</span>}
+        {cta.kind === 'offline' && <span class="stub__badge">Tickets at the door</span>}
+        {cta.kind === 'soldout' && <span class="stub__badge stub__badge--sold">Sold out</span>}
+        <a class="stub__cal" href={`/calendar/${p.id}.ics`} download>
+          Add to calendar
+        </a>
+      </div>
+    )
+  }
+</article>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .stub {
+    --notch: 1.1rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2.4rem;
+    padding: 2rem 2.4rem;
+    background: #fffdf7;
+    border: 0.1rem solid rgba(122, 90, 0, 0.18);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+
+    &:hover {
+      transform: translateY(-0.2rem);
+      box-shadow: var(--shadow-lift);
+    }
+
+    @include respond(phone) {
+      grid-template-columns: auto 1fr;
+      gap: 1.6rem 2rem;
+      padding: 1.8rem;
+    }
+
+    &__body {
+      min-width: 0;
+    }
+
+    &__event {
+      font-family: var(--font-celtic);
+      font-size: 1.5rem;
+      color: var(--gold-ink);
+      margin-bottom: 0.2rem;
+    }
+
+    &__venue {
+      font-size: 2.2rem;
+      color: var(--forest-900);
+    }
+
+    &__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.8rem;
+      margin-top: 0.4rem;
+      color: var(--ink-soft);
+      font-size: 1.7rem;
+    }
+
+    &__info {
+      margin-top: 0.6rem;
+      font-size: 1.6rem;
+      color: var(--ink-soft);
+    }
+
+    &__note {
+      margin-top: 1rem;
+      padding: 1rem 1.4rem;
+      border-left: 0.3rem solid var(--gold);
+      background: rgba(201, 162, 39, 0.1);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 1.6rem;
+      font-style: italic;
+    }
+
+    // Perforated tear line between details and the ticket button.
+    &__actions {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 1rem;
+      padding-left: 2.4rem;
+      border-left: 0.2rem dashed rgba(122, 90, 0, 0.3);
+      align-self: stretch;
+      align-content: center;
+      min-width: 18rem;
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        left: calc(var(--notch) * -1 - 0.1rem);
+        width: calc(var(--notch) * 2);
+        height: var(--notch);
+        background: var(--parchment);
+        border: 0.1rem solid rgba(122, 90, 0, 0.18);
+      }
+      &::before {
+        top: -2.1rem;
+        border-radius: 0 0 99rem 99rem;
+        border-top: 0;
+      }
+      &::after {
+        bottom: -2.1rem;
+        border-radius: 99rem 99rem 0 0;
+        border-bottom: 0;
+      }
+
+      @include respond(phone) {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr auto;
+        padding: 1.6rem 0 0;
+        border-left: 0;
+        border-top: 0.2rem dashed rgba(122, 90, 0, 0.3);
+        &::before,
+        &::after {
+          display: none;
+        }
+      }
+    }
+
+    &__badge {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      border: 0.15rem solid var(--driftwood);
+      border-radius: 99rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-align: center;
+
+      &--sold {
+        border-color: var(--berry);
+        color: var(--berry);
+      }
+    }
+
+    &__cal {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    &--past {
+      grid-template-columns: auto 1fr;
+      box-shadow: none;
+      background: transparent;
+      &:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  }
+</style>

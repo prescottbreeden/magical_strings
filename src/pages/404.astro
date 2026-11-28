@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+---
+
+<Base title="Page not found">
+  <div class="container lost">
+    <Brand name="triquetra" class="lost__knot" />
+    <span class="eyebrow">A wrong turn on the fairy path</span>
+    <h1>We couldn't find that page</h1>
+    <p>It may have moved when the website was refreshed.</p>
+    <div class="lost__links">
+      <a class="btn" href="/">Home</a>
+      <a class="btn btn--ghost" href="/concerts/">Concerts &amp; Tickets</a>
+    </div>
+  </div>
+</Base>
+
+<style lang="scss">
+  .lost {
+    text-align: center;
+    padding-block: 8rem;
+
+    :global(.lost__knot) {
+      width: 12rem;
+      margin: 0 auto 2.4rem;
+      color: var(--forest-800);
+      --knot-fill: var(--gold);
+      animation: spin 30s linear infinite;
+    }
+
+    p {
+      margin: 1.6rem 0 3rem;
+    }
+
+    &__links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lost :global(.lost__knot) {
+      animation: none;
+    }
+  }
+</style>

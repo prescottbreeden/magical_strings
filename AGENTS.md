@@ -1,41 +1,40 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+## Stack
 
-- `src/` houses the React client; group UI building blocks in `components/`, route screens in `pages/`, shared wrappers in `layouts/`, and helper logic in `utilities/`.
-- `src/sass/` is the source of the compiled CSS; `yarn watch:sass` syncs changes into `src/index.css`.
-- `src/assets/` and `public/` store static media and favicons; avoid importing from `public/` unless the asset must resolve at runtime.
-- `tomls/` contains event data; keep schema changes mirrored in `tomls/update-json.js`.
-- Tests live beside the code (`App.test.js`)—add new `*.test.js` files next to the module under test.
+- Astro 7, fully static output (`dist/`). No client framework; interactive
+  pieces are small `<script>` blocks inside `.astro` components.
+- Node version pinned in `.nvmrc`; package manager is Yarn 1 with a committed
+  `yarn.lock` (use `yarn install --frozen-lockfile` in CI).
+- Styles: SCSS. Global tokens/typography in `src/styles/global.scss`;
+  breakpoints in `src/styles/_mixins.scss` (`@include respond(phone)` etc.).
+  Component styles are scoped `<style lang="scss">` blocks.
 
-## Build, Test, and Development Commands
+## Rules that matter
 
-- `yarn install` bootstraps dependencies; rerun after pulling lockfile updates.
-- `yarn start` launches `vite` dev server with HashRouter paths.
-- `yarn build` emits production assets into `build/`.
-- `yarn test` runs Vitest test suites.
-- `yarn watch:sass` watches `src/sass/main.scss` and regenerates `src/index.css`.
-- `yarn update-data` rebuilds JSON payloads from the TOML sources.
+- **Never set font sizes in px or change the root size model.** The root is
+  `62.5%` with percentage breakpoints so visitors' browser text settings scale
+  everything. Size with `rem`.
+- **Content Security Policy is on** (`security.csp` in `astro.config.mjs`).
+  Don't add inline `style="…"` attributes or third-party scripts; use classes.
+  New third-party embeds need a matching directive (e.g. `frame-src`).
+- Respect `prefers-reduced-motion` for any animation (`@include motion-ok`).
+- Content changes go in `src/data/*.toml`, not in components.
+- Times are Pacific; use helpers in `src/lib/schedule.ts` rather than
+  `new Date(string)`.
 
-## Coding Style & Naming Conventions
+## Commands
 
-- Use 2-space indentation and single quotes as enforced across `src/*.js`.
-- Components remain PascalCase, hooks camelCase, SCSS partials kebab-case.
-- Run `yarn prettier` before committing if Husky is unavailable; respect `printWidth: 80` and `trailingComma: es5`.
+- `yarn dev` – dev server · `yarn build` – static build · `yarn preview` – serve `dist/`
+- `yarn test` – Vitest (`src/**/*.test.ts`) · `yarn check` – type-check
 
-## Testing Guidelines
+## Testing
 
-- Prefer Vitest with React Testing Library helpers (`yarn test`).
-- Mirror component names (`Header.test.js`) and focus on rendering plus behavior regressions.
-- For coverage snapshots use `yarn test --coverage`; keep UI-critical paths above 80% statements.
+- Unit-test logic in `src/lib/` next to the module (`*.test.ts`).
+- For UI changes, build and check pages in a browser at phone (390px) and
+  desktop widths, with and without JavaScript.
 
-## Commit & Pull Request Guidelines
+## Commits
 
-- Follow the concise, imperative subject style seen in history (`build`, `updated events`); limit to ~60 chars.
-- Reference linked issues in the body when applicable; detail user-facing impacts and screenshots for visual changes.
-- Ensure Prettier and Jest pass locally before opening the PR; include steps for verifying SASS outputs if styles changed.
-
-## Content & Data Updates
-
-- When editing TOML schedules, regenerate JSON via `yarn update-data` and include both TOML and derived files in the diff.
-- Document any new asset locations so marketing pages stay in sync with `public/` URLs.
+- Concise, imperative subjects (~60 chars). Include TOML and any new assets in
+  the same commit as the change that uses them.
