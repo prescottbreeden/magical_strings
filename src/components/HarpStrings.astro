@@ -122,8 +122,8 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
   </svg>
 
   <div class="harp__controls">
-    <fieldset class="harp__keys">
-      <legend>Levers</legend>
+    <div class="harp__keys" role="radiogroup" aria-labelledby="harp-levers-label">
+      <span class="harp__keys-label" id="harp-levers-label">Levers</span>
       {
         [
           ['C', 'Key of C'],
@@ -137,10 +137,11 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
           </label>
         ))
       }
-    </fieldset>
-    <button class="harp__sound" type="button" aria-pressed="false" data-harp-sound>
-      <span aria-hidden="true">♪</span>
-      <span data-label>Sound off</span>
+    </div>
+    <button class="harp__sound" type="button" data-harp-sound>
+      <span class="harp__icon-off"><svg class="harp__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span>
+      <span class="harp__icon-on"><svg class="harp__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span>
+      <span data-label>Turn sound on</span>
     </button>
   </div>
   <p class="harp__hint">Sweep across the strings to play</p>
@@ -149,7 +150,7 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
 <script>
   const root = document.querySelector<HTMLElement>('[data-harp]');
   if (root) {
-    const svg = root.querySelector('svg')!;
+    const svg = root.querySelector<SVGSVGElement>('.harp__svg')!;
     const VIEW_W = svg.viewBox.baseVal.width;
     const strings = Array.from(svg.querySelectorAll<SVGPathElement>('.harp__string')).map((el) => ({
       el,
@@ -216,6 +217,10 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
     const label = btn.querySelector('[data-label]')!;
     btn.addEventListener('click', () => {
       soundOn = !soundOn;
+      // iOS: play as media so the harp is audible even with the ringer
+      // switch on silent (Safari/Chrome on iOS 16.4+).
+      const nav = navigator as Navigator & { audioSession?: { type: string } };
+      if (soundOn && nav.audioSession) nav.audioSession.type = 'playback';
       if (soundOn && !ctx) {
         ctx = new AudioContext();
         // Warm the tone a little and add a touch of soundbox resonance.
@@ -230,8 +235,8 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
         out = lp;
       }
       if (soundOn) ctx!.resume();
-      btn.setAttribute('aria-pressed', String(soundOn));
-      label.textContent = soundOn ? 'Sound on' : 'Sound off';
+      btn.classList.toggle('is-on', soundOn);
+      label.textContent = soundOn ? 'Turn sound off' : 'Turn sound on';
       if (soundOn) strings.forEach((s, i) => setTimeout(() => pluck(s, 0.45), i * 38));
     });
 
@@ -359,10 +364,11 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       fill: var(--gold-bright);
     }
 
+    // Levers on one row, sound toggle centered beneath (the card is too
+    // narrow for both on one line, so stack them on purpose).
     &__controls {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
       gap: 1rem;
     }
@@ -371,15 +377,16 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       display: flex;
       align-items: center;
       gap: 0.4rem;
-      border: 0;
+    }
 
-      legend {
-        float: left;
-        margin-right: 0.6rem;
-        font-size: 1.4rem;
-        font-weight: 600;
-        color: rgba(248, 243, 230, 0.8);
-      }
+    &__keys-label {
+      margin-right: 0.6rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: rgba(248, 243, 230, 0.8);
+    }
+
+    &__keys {
 
       label {
         position: relative;
@@ -429,11 +436,26 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       font: 600 1.5rem/1 var(--font-body);
       cursor: pointer;
 
-      &[aria-pressed='true'] {
+      &.is-on {
         background: var(--gold);
         color: var(--forest-950);
         border-color: var(--gold);
       }
+    }
+
+    &__icon {
+      display: block;
+      width: 2rem;
+      height: 2rem;
+    }
+    &__icon-on {
+      display: none;
+    }
+    &__sound.is-on &__icon-on {
+      display: block;
+    }
+    &__sound.is-on &__icon-off {
+      display: none;
     }
 
     &__hint {

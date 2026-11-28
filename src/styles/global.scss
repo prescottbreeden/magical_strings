@@ -135,6 +135,20 @@ a {
   }
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button {
+  line-height: 1;
+}
+
 img,
 svg,
 picture {
