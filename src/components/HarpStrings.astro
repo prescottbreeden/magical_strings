@@ -209,11 +209,12 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
     };
     // Up-and-back arpeggio on the home chord (1-3-5-8-5-3-1).
     const ARPEGGIO = [0, 2, 4, 7, 4, 2, 0];
-    // Play scale steps up from the home note in the middle octave.
+    // Play scale steps up from the home note's lowest string, so runs sit in
+    // the warm bass register (an octave + a fifth always fits on 22 strings).
     let runTimers: number[] = [];
     const playRun = (steps: number[], gap: number) => {
       runTimers.forEach(clearTimeout);
-      const start = strings.findIndex((s, i) => i >= 7 && s.name === homeLetter());
+      const start = strings.findIndex((s) => s.name === homeLetter());
       runTimers = steps.map((step, i) =>
         window.setTimeout(() => {
           const s = strings[start + step];
