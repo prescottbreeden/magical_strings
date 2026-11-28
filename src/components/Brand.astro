@@ -1,0 +1,30 @@
+---
+/**
+ * Brand artwork (vectorized from the original GIF/PNG files), served as
+ * cached external SVG symbols and colored with `color` / `--knot-fill`.
+ */
+interface Props {
+  name: 'wordmark-line' | 'wordmark-stack' | 'triquetra';
+  class?: string;
+  label?: string;
+}
+
+const VIEWBOX = {
+  'wordmark-line': '0 0 2000 332',
+  'wordmark-stack': '0 0 1200 632',
+  triquetra: '0 0 1548 1440',
+} as const;
+
+const { name, class: className, label } = Astro.props;
+---
+
+<svg
+  class:list={['brand', `brand--${name}`, className]}
+  viewBox={VIEWBOX[name]}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  <use href={`/brand/${name}.svg#i`}></use>
+</svg>

@@ -1,0 +1,119 @@
+---
+/**
+ * Seasonal snowfall for Celtic Yuletide (Nov 20 – Jan 6), decided in the
+ * browser so it turns on and off without a rebuild. Off for anyone who
+ * prefers reduced motion; visitors can switch it off and it stays off.
+ */
+---
+
+<div class="snow" aria-hidden="true" hidden></div>
+<button class="snow-toggle" type="button" hidden aria-pressed="true">
+  <span aria-hidden="true">❄</span>
+  <span class="snow-toggle__label">Snow on</span>
+</button>
+
+<script>
+  const d = new Date();
+  const m = d.getMonth();
+  const day = d.getDate();
+  const inSeason = (m === 10 && day >= 20) || m === 11 || (m === 0 && day <= 6);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const snow = document.querySelector<HTMLElement>('.snow')!;
+  const toggle = document.querySelector<HTMLButtonElement>('.snow-toggle')!;
+  const label = toggle.querySelector('.snow-toggle__label')!;
+
+  if (inSeason && !reduce) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 42; i++) {
+      const f = document.createElement('i');
+      const size = 0.3 + Math.random() * 0.7;
+      f.style.setProperty('--x', `${Math.random() * 100}vw`);
+      f.style.setProperty('--drift', `${(Math.random() - 0.5) * 16}vw`);
+      f.style.setProperty('--size', `${size}rem`);
+      f.style.setProperty('--dur', `${9 + Math.random() * 12}s`);
+      f.style.setProperty('--delay', `${-Math.random() * 20}s`);
+      f.style.setProperty('--o', `${0.35 + size * 0.5}`);
+      frag.appendChild(f);
+    }
+    snow.appendChild(frag);
+
+    const set = (on: boolean) => {
+      snow.hidden = !on;
+      toggle.setAttribute('aria-pressed', String(on));
+      label.textContent = on ? 'Snow on' : 'Snow off';
+      localStorage.setItem('ms-snow', on ? '1' : '0');
+    };
+    set(localStorage.getItem('ms-snow') !== '0');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => set(Boolean(snow.hidden)));
+  }
+</script>
+
+<style lang="scss">
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+
+    :global(i) {
+      position: absolute;
+      top: -2rem;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #fff;
+      opacity: var(--o);
+      box-shadow: 0 0 0.6rem rgba(255, 255, 255, 0.8);
+      animation: fall var(--dur) linear var(--delay) infinite;
+    }
+  }
+
+  @keyframes fall {
+    to {
+      transform: translate(var(--drift), 105vh);
+    }
+  }
+
+  .snow-toggle {
+    position: fixed;
+    right: 1.6rem;
+    bottom: 1.6rem;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 4.4rem;
+    padding: 0.6rem 1.6rem;
+    border: 0.1rem solid rgba(201, 162, 39, 0.6);
+    border-radius: 99rem;
+    background: rgba(21, 38, 15, 0.88);
+    color: var(--parchment);
+    font: 600 1.5rem/1 var(--font-body);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+
+    &:hover {
+      background: var(--forest-800);
+    }
+    &[aria-pressed='false'] {
+      opacity: 0.75;
+    }
+
+    // Icon-only on phones so it never covers content.
+    @media (max-width: 37.5em) {
+      min-width: 4.4rem;
+      padding: 0.6rem;
+      justify-content: center;
+      .snow-toggle__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+    }
+  }
+</style>

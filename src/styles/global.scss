@@ -1,0 +1,299 @@
+@use 'mixins' as *;
+
+
+// ------------------------------------------------------------------ tokens --
+// Palette pulled from the photos: Irish-dance-dress green, embroidered gold,
+// harp wood, and a warm parchment ground.
+
+:root {
+  --forest-950: #0e1a0b;
+  --forest-900: #15260f;
+  --forest-800: #1f3517;
+  --forest-700: #2c4a1e;
+  --green: #385600; // original brand dark green
+  --moss: #738c31; // original brand light green
+  --gold: #c9a227;
+  --gold-bright: #e4bd45;
+  --gold-ink: #7a5a00; // gold that passes contrast on parchment
+  --walnut: #5a3825;
+  --oak: #b68a60;
+  --driftwood: #a89a8c;
+  --berry: #8f2a2a;
+  --parchment: #f8f3e6;
+  --parchment-2: #efe5cc;
+  --ink: #2a2420;
+  --ink-soft: #4d443c;
+
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Open Sans Variable', 'Open Sans', system-ui, sans-serif;
+  --font-celtic: 'Uncial Antiqua', var(--font-display);
+
+  --radius: 0.6rem;
+  --radius-lg: 1.6rem;
+  --shadow: 0 0.2rem 0.6rem rgba(21, 38, 15, 0.08),
+    0 1.2rem 3rem rgba(21, 38, 15, 0.12);
+  --shadow-lift: 0 0.4rem 1rem rgba(21, 38, 15, 0.12),
+    0 2rem 5rem rgba(21, 38, 15, 0.18);
+  --container: 120rem;
+  --gutter: clamp(2rem, 5vw, 6rem);
+}
+
+// ------------------------------------------------------------- typography --
+// Same scale as the original site: 62.5% root (1rem ≈ 10px at default browser
+// size), adjusted per breakpoint. Percentages, never px, so the visitor's own
+// browser text-size setting still scales everything.
+
+html {
+  font-size: 62.5%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  @include respond(tab-land) {
+    font-size: 56.25%;
+  }
+  @include respond(tab-port) {
+    font-size: 56.25%;
+  }
+  @include respond(big-desktop) {
+    font-size: 75%;
+  }
+
+  @include motion-ok {
+    scroll-behavior: smooth;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 2rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--parchment);
+  // Very faint paper grain.
+  background-image: radial-gradient(
+      ellipse at top,
+      rgba(255, 255, 255, 0.7),
+      transparent 60%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--forest-800);
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3.6rem, 2.4rem + 3vw, 6.4rem);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: clamp(3rem, 2.2rem + 2vw, 4.4rem);
+}
+h3 {
+  font-size: clamp(2.4rem, 2rem + 1vw, 3rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--green);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--forest-700);
+  }
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 0.3rem solid var(--gold);
+  outline-offset: 0.3rem;
+  border-radius: 0.2rem;
+}
+
+::selection {
+  background: var(--gold-bright);
+  color: var(--forest-950);
+}
+
+// --------------------------------------------------------------- utilities --
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.prose {
+  max-width: 68ch;
+
+  > * + * {
+    margin-top: 1.2em;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-celtic);
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-ink);
+  display: inline-block;
+  margin-bottom: 0.8rem;
+}
+
+.section {
+  padding-block: clamp(5rem, 8vw, 10rem);
+}
+
+.page-head {
+  padding-block: clamp(4rem, 6vw, 7rem) clamp(2rem, 3vw, 4rem);
+  text-align: center;
+
+  .lede {
+    max-width: 60ch;
+    margin: 1.6rem auto 0;
+    color: var(--ink-soft);
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 100;
+  background: var(--forest-900);
+  color: var(--parchment);
+  padding: 1rem 2rem;
+  border-radius: var(--radius);
+  &:focus {
+    top: 1rem;
+  }
+}
+
+// ----------------------------------------------------------------- buttons --
+
+.btn {
+  --btn-bg: var(--gold);
+  --btn-fg: var(--forest-950);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 4.8rem;
+  padding: 1.1rem 2.6rem;
+  border: 0.2rem solid var(--btn-bg);
+  border-radius: 99rem;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 600 1.8rem/1.2 var(--font-body);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    color: var(--btn-fg);
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    transform: translateY(-0.2rem);
+    box-shadow: 0 0.8rem 2rem rgba(201, 162, 39, 0.35);
+  }
+
+  &--green {
+    --btn-bg: var(--green);
+    --btn-fg: var(--parchment);
+    &:hover {
+      background: var(--forest-700);
+      border-color: var(--forest-700);
+      box-shadow: 0 0.8rem 2rem rgba(56, 86, 0, 0.3);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--btn-ghost-fg, var(--forest-800));
+    border-color: currentColor;
+    &:hover {
+      background: var(--btn-ghost-fg, var(--forest-800));
+      border-color: var(--btn-ghost-fg, var(--forest-800));
+      color: var(--parchment);
+      box-shadow: none;
+    }
+  }
+
+  &--small {
+    min-height: 4.4rem;
+    padding: 0.8rem 1.8rem;
+    font-size: 1.6rem;
+  }
+}
+
+// ------------------------------------------------------------------ reveal --
+// Gentle fade-up as sections scroll in. Content is always visible without JS
+// and for anyone who prefers reduced motion.
+
+@include motion-ok {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(2.4rem);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

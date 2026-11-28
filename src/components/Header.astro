@@ -1,0 +1,196 @@
+---
+import Brand from './Brand.astro';
+
+const links = [
+  { href: '/concerts/', label: 'Concerts' },
+  { href: '/recordings/', label: 'Recordings' },
+  { href: '/teaching/', label: 'Teaching' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a href="/" class="site-header__home" aria-label="Magical Strings — home">
+      <Brand name="wordmark-line" class="site-header__wordmark" />
+      <span class="site-header__tagline">The Joy of Celtic Music since 1978</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {
+          links.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class="nav__link"
+                aria-current={isCurrent(href) ? 'page' : undefined}
+              >
+                {label}
+                <svg
+                  class="nav__string"
+                  viewBox="0 0 100 10"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M0 5 Q 50 5 100 5" />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .site-header {
+    position: relative;
+    z-index: 10;
+    background: rgba(248, 243, 230, 0.92);
+    border-bottom: 0.1rem solid rgba(122, 90, 0, 0.18);
+    box-shadow: 0 0.1rem 0 rgba(255, 255, 255, 0.6) inset;
+
+    &__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-block: 1.8rem;
+
+      @include respond(tab-port) {
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+    }
+
+    &__home {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      color: var(--forest-900);
+      text-decoration: none;
+
+      @include respond(tab-port) {
+        align-items: center;
+      }
+
+      &:hover {
+        color: var(--green);
+      }
+    }
+
+    :global(.site-header__wordmark) {
+      width: clamp(22rem, 18rem + 10vw, 32rem);
+    }
+
+    &__tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--gold-ink);
+      letter-spacing: 0.02em;
+    }
+  }
+
+  .nav {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.2rem;
+
+    @include respond(phone) {
+      gap: 0.2rem 0.4rem;
+    }
+
+    &__link {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 4.8rem;
+      justify-content: center;
+      padding: 0.6rem 1.4rem;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+
+      &:hover,
+      &[aria-current='page'] {
+        color: var(--forest-800);
+      }
+
+      @include respond(phone) {
+        padding-inline: 0.6rem;
+        font-size: 1.7rem;
+        letter-spacing: 0;
+      }
+    }
+
+    // A harp string under each link: it "plucks" on hover, and stays taut
+    // and golden for the current page.
+    &__string {
+      position: absolute;
+      left: 1.4rem;
+      right: 1.4rem;
+      bottom: 0.4rem;
+      width: calc(100% - 2.8rem);
+      height: 1rem;
+      overflow: visible;
+
+      path {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+    }
+
+    &__link:hover &__string path,
+    &__link:focus-visible &__string path,
+    &__link[aria-current='page'] &__string path {
+      opacity: 1;
+    }
+
+    @include motion-ok {
+      &__link:hover &__string path {
+        animation: pluck 0.7s ease-out;
+      }
+    }
+  }
+
+  @keyframes pluck {
+    0% {
+      d: path('M0 5 Q 50 5 100 5');
+    }
+    12% {
+      d: path('M0 5 Q 50 13 100 5');
+    }
+    28% {
+      d: path('M0 5 Q 50 -2 100 5');
+    }
+    44% {
+      d: path('M0 5 Q 50 9 100 5');
+    }
+    62% {
+      d: path('M0 5 Q 50 3 100 5');
+    }
+    80% {
+      d: path('M0 5 Q 50 6 100 5');
+    }
+    100% {
+      d: path('M0 5 Q 50 5 100 5');
+    }
+  }
+</style>
