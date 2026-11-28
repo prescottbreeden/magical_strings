@@ -13,11 +13,19 @@ ErrorDocument 404 /404.html
 # but keep cPanel AutoSSL / domain-validation files reachable.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Plain http → https. Also checks X-Forwarded-Proto so this can't loop if
+  # NGINX terminates TLS in front of Apache.
   RewriteCond %{REQUEST_URI} !^/[0-9]+\..+\.cpaneldcv$
   RewriteCond %{REQUEST_URI} !^/\.well-known/
-  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://www.magicalstrings.com%{REQUEST_URI} [R=301,L]
+
+  # Bare domain → www (matches the canonical URLs in the pages).
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteCond %{HTTP_HOST} ^magicalstrings\.com$ [NC]
-  RewriteRule ^(.*)$ https://www.magicalstrings.com/$1 [R=301,L]
+  RewriteRule ^ https://www.magicalstrings.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 # --------------------------------------------------------- MIME types --

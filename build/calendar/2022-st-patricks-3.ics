@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2022-st-patricks-3@magicalstrings.com
+DTSTAMP:20220320T023000Z
+DTSTART:20220320T023000Z
+DTEND:20220320T050000Z
+SUMMARY:Magical Strings — St. Patrick's Day Concerts with Irish Dancers
+LOCATION:Kenyon Hall\, Seattle\, WA
+DESCRIPTION:Tickets: http://kenyonhall.org/\nMap: https://goo.gl/maps/dy5C9qRm71AsnDq99\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

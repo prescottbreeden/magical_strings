@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:concert-in-the-woods-2024-1@magicalstrings.com
+DTSTAMP:20241109T230000Z
+DTSTART:20241109T230000Z
+DTEND:20241110T013000Z
+SUMMARY:Magical Strings — Concerts in the Woods
+LOCATION:Laurel B. Johnson Community Center\, Coyle\, WA
+DESCRIPTION:Tickets: https://coyleconcerts.com/upcomingshows/\nMap: https://maps.app.goo.gl/REuSK9x7ZtyQJuuw5\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

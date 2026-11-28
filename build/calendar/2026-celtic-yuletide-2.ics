@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-celtic-yuletide-2@magicalstrings.com
+DTSTAMP:20261213T230000Z
+DTSTART:20261213T230000Z
+DTEND:20261214T013000Z
+SUMMARY:Magical Strings — 48th Annual Celtic Yuletide
+LOCATION:Pigott Auditorium\, Seattle University\, Seattle\, WA
+DESCRIPTION:Tickets: https://events.ticketleap.com/tickets/emeraldcityarts/magical-strings-celtic-yuletide-1308502886\nMap: https://maps.app.goo.gl/zd6C9sfNXMCtd3iM9\nThis concert is being produced by the Tara Academy – loads of amazing Irish dancers! Plus\, it's the first time Celtic Yuletide has been back in Seattle for several years – you won't want to miss it!\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

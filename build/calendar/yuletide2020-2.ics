@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yuletide2020-2@magicalstrings.com
+DTSTAMP:20201213T230000Z
+DTSTART:20201213T230000Z
+DTEND:20201214T013000Z
+SUMMARY:Magical Strings — 42nd Annual Celtic Yuletide Celebration
+LOCATION:Lincoln Theatre (Online)\, Mt. Vernon
+DESCRIPTION:Tickets: https =//lincolntheatre.org/film/magical-strings-celtic-yuletide-virtual-concert\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

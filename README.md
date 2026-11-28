@@ -20,8 +20,8 @@ yarn dev        # http://localhost:4321
 | Command        | Description                                        |
 | -------------- | -------------------------------------------------- |
 | `yarn dev`     | Dev server with hot reload                         |
-| `yarn build`   | Build the static site into `dist/`                 |
-| `yarn preview` | Serve the built `dist/` locally                    |
+| `yarn build`   | Build the static site into `build/`                |
+| `yarn preview` | Serve the built `build/` locally                   |
 | `yarn test`    | Unit tests (Vitest)                                |
 | `yarn check`   | Type-check `.astro` and `.ts` files                |
 
@@ -59,13 +59,21 @@ public/            # Copied as-is: favicons, brand SVGs, manifest, .htaccess
 
 ## Deploying (InMotion / cPanel)
 
-1. `yarn build`
-2. Upload the **contents** of `dist/` to `public_html/` (File Manager or FTP),
-   including the hidden `.htaccess`.
+The server has no Node, so the built site is **committed** in `build/`.
+
+1. Locally: `yarn build`, then commit `build/` together with your changes and push.
+2. On the server (SSH): `~/publish-new-release.sh`
+3. cPanel → **Cache Manager** → **Purge Full Cache**. InMotion runs an NGINX
+   cache in front of Apache that can keep serving old pages until purged.
+
+[`deploy/publish-new-release.sh`](deploy/publish-new-release.sh) pulls the repo,
+backs up `public_html` to `~/ms_backup`, and syncs `build/` into `public_html`
+(removing files from old releases, but never touching `.well-known/` or
+`cgi-bin/`). Copy it to the server's home directory after it changes.
 
 `public/.htaccess` forces HTTPS + `www`, sets security and caching headers, and
-adds MIME types for `.avif` and `.ics`. Before the first upload, back up the
-existing `public_html/.htaccess` and carry over any cPanel-generated blocks.
+adds MIME types for `.avif` and `.ics`. `public/service-worker.js` retires the
+old Create React App service worker for returning visitors.
 
 Old URLs keep working: `/#/events` style links and `/events`, `/classes`
 redirect to their new pages.

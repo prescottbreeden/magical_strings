@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2023-harp-camp-8@magicalstrings.com
+DTSTAMP:20230813T030000Z
+DTSTART:20230813T030000Z
+DTEND:20230813T053000Z
+SUMMARY:Magical Strings — Virtual Magic Hill Harp Camp 2023: Airs in Pairs - Harp tunes for Patrons
+LOCATION:Music\, storytelling\, and sing-alongs by Magical Strings and guests\, Fire Circle
+DESCRIPTION:https://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

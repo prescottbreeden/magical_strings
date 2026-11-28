@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2022-celctic-yuletide-4@magicalstrings.com
+DTSTAMP:20221222T033000Z
+DTSTART:20221222T033000Z
+DTEND:20221222T060000Z
+SUMMARY:Magical Strings — 44th Annual Celtic Yuletide
+LOCATION:Snowy Owl Theater – Icicle Creek Center for the Arts\, Leavenworth\, WA
+DESCRIPTION:Tickets: https://icicle.secure.force.com/ticket/#/events/a0S1Q00000TFBUDUA5\nMap: https://goo.gl/maps/5M716JswStcqypqaA\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

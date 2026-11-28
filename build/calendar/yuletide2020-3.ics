@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yuletide2020-3@magicalstrings.com
+DTSTAMP:20201217T030000Z
+DTSTART:20201217T030000Z
+DTEND:20201217T053000Z
+SUMMARY:Magical Strings — 42nd Annual Celtic Yuletide Celebration
+LOCATION:Alberta Rose Theatre (Online)\, Portland
+DESCRIPTION:Tickets: https =//albertarosetheatre.com/events/magical-strings-presents-celtic-yuletide-on-the-portland-music-stream/\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

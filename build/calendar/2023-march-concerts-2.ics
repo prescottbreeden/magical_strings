@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2023-march-concerts-2@magicalstrings.com
+DTSTAMP:20230319T023000Z
+DTSTART:20230319T023000Z
+DTEND:20230319T050000Z
+SUMMARY:Magical Strings — Magical Strings Duo with Irish Dancers
+LOCATION:Tim Noah Thumbnail Theatre\, Snohomish\, WA
+DESCRIPTION:Tickets: https://www.thumbnailtheater.org/\nMap: https://goo.gl/maps/VjzjTbQVWBqijfgSA\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

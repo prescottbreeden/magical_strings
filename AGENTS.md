@@ -25,7 +25,7 @@
 
 ## Commands
 
-- `yarn dev` – dev server · `yarn build` – static build · `yarn preview` – serve `dist/`
+- `yarn dev` – dev server · `yarn build` – static build into `build/` · `yarn preview` – serve it
 - `yarn test` – Vitest (`src/**/*.test.ts`) · `yarn check` – type-check
 
 ## Testing
@@ -35,6 +35,9 @@
   desktop widths, with and without JavaScript.
 
 ## Commits
+
+- `build/` is committed (the host has no Node). After any change that affects
+  the site, run `yarn build` and include `build/` in the same commit.
 
 - Concise, imperative subjects (~60 chars). Include TOML and any new assets in
   the same commit as the change that uses them.

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:traditions-fair-trade-2025-1@magicalstrings.com
+DTSTAMP:20251012T020000Z
+DTSTART:20251012T020000Z
+DTEND:20251012T043000Z
+SUMMARY:Magical Strings — Traditions Fair Trade
+LOCATION:Traditions Fair Trade\, Olympia\, WA
+DESCRIPTION:Tickets: https://newtraditionsfairtrade.com/pages/events#calendar-7513213e-ad2b-4e4e-8078-d5ad718af253-event-m8z78b48\nMap: https://maps.app.goo.gl/Gpck15JJU6pR54bg7\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

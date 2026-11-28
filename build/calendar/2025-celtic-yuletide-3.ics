@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2025-celtic-yuletide-3@magicalstrings.com
+DTSTAMP:20251219T033000Z
+DTSTART:20251219T033000Z
+DTEND:20251219T060000Z
+SUMMARY:Magical Strings — 47th Annual Celtic Yuletide
+LOCATION:Snowy Owl Theater – Icicle Creek Center for the Arts\, Leavenworth\, WA
+DESCRIPTION:Tickets: https://icicle.my.salesforce-sites.com/ticket/#/events/a0SPH00000B9vn72AB\nMap: https://goo.gl/maps/5M716JswStcqypqaA\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

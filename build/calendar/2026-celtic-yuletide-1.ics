@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-celtic-yuletide-1@magicalstrings.com
+DTSTAMP:20261206T230000Z
+DTSTART:20261206T230000Z
+DTEND:20261207T013000Z
+SUMMARY:Magical Strings — 48th Annual Celtic Yuletide
+LOCATION:Kent-Meridian Performing Arts Center\, Kent\, WA
+DESCRIPTION:Tickets: https://app.arts-people.com/index.php?ticketing=kent\nMap: https://goo.gl/maps/yM929bW6NAXNCKL56\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

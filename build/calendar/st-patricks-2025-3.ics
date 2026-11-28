@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:st-patricks-2025-3@magicalstrings.com
+DTSTAMP:20250316T213000Z
+DTSTART:20250316T213000Z
+DTEND:20250317T000000Z
+SUMMARY:Magical Strings — Magical Strings Celebrates St. Patrick's Day
+LOCATION:Kenyon Hall\, Seattle\, WA
+DESCRIPTION:Tickets: https://donorbox.org/events/721546/steps/choose_tickets\nMap: https://goo.gl/maps/Q5gqFLaY7WQeypWX8\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yuletide2021-3@magicalstrings.com
+DTSTAMP:20211216T033000Z
+DTSTART:20211216T033000Z
+DTEND:20211216T060000Z
+SUMMARY:Magical Strings — 43rd Annual Celtic Yuletide
+LOCATION:Alberta Rose Theatre\, Portland\, OR
+DESCRIPTION:Tickets: https://albertarosetheatre.com/\nMap: https://goo.gl/maps/sQE4Sb3T6pr5w9My7\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

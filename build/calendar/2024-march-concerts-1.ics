@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2024-march-concerts-1@magicalstrings.com
+DTSTAMP:20240310T230000Z
+DTSTART:20240310T230000Z
+DTEND:20240311T013000Z
+SUMMARY:Magical Strings — March Concerts with Irish Dancers
+LOCATION:Thumbnail Theatre\, Snohomish\, WA
+DESCRIPTION:Tickets: https://www.thumbnailtheater.org/\nMap: https://goo.gl/maps/VjzjTbQVWBqijfgSA\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

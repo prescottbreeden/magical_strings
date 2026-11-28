@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2022-st-patricks-1@magicalstrings.com
+DTSTAMP:20220313T033000Z
+DTSTART:20220313T033000Z
+DTEND:20220313T060000Z
+SUMMARY:Magical Strings — St. Patrick's Day Concerts with Irish Dancers
+LOCATION:Thumnail Theatre\, Snohomish\, WA
+DESCRIPTION:Tickets: https://ticketpeak.co/tntt/events/6094-Magical%20Strings/20648\nMap: https://g.page/thumbnail-theater-snohomish?share\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

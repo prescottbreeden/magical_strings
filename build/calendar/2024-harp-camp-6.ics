@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2024-harp-camp-6@magicalstrings.com
+DTSTAMP:20240817T210000Z
+DTSTART:20240817T210000Z
+DTEND:20240817T220000Z
+SUMMARY:Magical Strings — "Harp a la Modes!” - Virtual Magic Hill Harp Camp 2024
+LOCATION:Instruction\, questions\, and practice\, Session #6
+DESCRIPTION:https://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

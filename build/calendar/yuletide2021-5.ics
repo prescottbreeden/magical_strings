@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yuletide2021-5@magicalstrings.com
+DTSTAMP:20211218T220000Z
+DTSTART:20211218T220000Z
+DTEND:20211219T003000Z
+SUMMARY:Magical Strings — 43rd Annual Celtic Yuletide
+LOCATION:Snowy Owl Theater – Icicle Creek Center for the Arts\, Leavenworth\, WA
+DESCRIPTION:Tickets: https://icicle.secure.force.com/ticket/#/events/a0S36000004xG9LEAU\nMap: https://goo.gl/maps/5M716JswStcqypqaA\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

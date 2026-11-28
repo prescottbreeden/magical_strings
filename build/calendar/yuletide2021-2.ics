@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yuletide2021-2@magicalstrings.com
+DTSTAMP:20211212T230000Z
+DTSTART:20211212T230000Z
+DTEND:20211213T013000Z
+SUMMARY:Magical Strings — 43rd Annual Celtic Yuletide
+LOCATION:The Historic Lincoln Theatre\, Mount Vernon\, WA
+DESCRIPTION:Tickets: https://lincolntheatre.org/\nMap: https://g.page/LincolnTheatreMVWA?share\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

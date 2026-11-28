@@ -4,6 +4,8 @@ import { defineConfig } from 'astro/config';
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: 'https://www.magicalstrings.com',
+  // Committed to git: the InMotion server has no Node, it pulls and copies build/.
+  outDir: './build',
   // /events/ → events/index.html, which Apache serves with no rewrite rules.
   build: { format: 'directory' },
   // Old URLs keep working.

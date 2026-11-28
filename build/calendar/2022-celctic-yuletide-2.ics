@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2022-celctic-yuletide-2@magicalstrings.com
+DTSTAMP:20221215T033000Z
+DTSTART:20221215T033000Z
+DTEND:20221215T060000Z
+SUMMARY:Magical Strings — 44th Annual Celtic Yuletide
+LOCATION:Alberta Rose Theatre\, Portland\, OR
+DESCRIPTION:Tickets: https://www.etix.com/ticket/p/3681555/magical-strings-portland-alberta-rose-theatre\nMap: https://goo.gl/maps/sQE4Sb3T6pr5w9My7\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

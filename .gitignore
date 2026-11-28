@@ -3,7 +3,7 @@
 .pnp
 .pnp.js
 
-# build output
+# build output (build/ is committed on purpose — see README "Deploying")
 /dist
 /.astro
 

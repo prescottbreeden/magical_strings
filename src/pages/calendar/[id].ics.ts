@@ -32,7 +32,7 @@ export const GET: APIRoute = ({ props, site }) => {
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
     `UID:${p.id}@magicalstrings.com`,
-    `DTSTAMP:${stamp(new Date())}`,
+    `DTSTAMP:${stamp(p.start)}`,
     `DTSTART:${stamp(p.start)}`,
     `DTEND:${stamp(p.end)}`,
     `SUMMARY:${esc(`Magical Strings — ${p.eventTitle}`)}`,

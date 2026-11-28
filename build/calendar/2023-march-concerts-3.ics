@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2023-march-concerts-3@magicalstrings.com
+DTSTAMP:20230319T223000Z
+DTSTART:20230319T223000Z
+DTEND:20230320T010000Z
+SUMMARY:Magical Strings — Magical Strings Duo with Irish Dancers
+LOCATION:Kenyon Hall\, West Seattle\, WA
+DESCRIPTION:Tickets: http://www.kenyonhall.org/\nMap: https://goo.gl/maps/Q5gqFLaY7WQeypWX8\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

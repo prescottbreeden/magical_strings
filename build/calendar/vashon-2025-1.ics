@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vashon-2025-1@magicalstrings.com
+DTSTAMP:20251210T030000Z
+DTSTART:20251210T030000Z
+DTEND:20251210T053000Z
+SUMMARY:Magical Strings — Irish Music Series by John Whelan and Jan Strolle
+LOCATION:\, Vashon\, WA
+DESCRIPTION:https://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

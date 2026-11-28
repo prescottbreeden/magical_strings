@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:threeRivers-1@magicalstrings.com
+DTSTAMP:20201206T020000Z
+DTSTART:20201206T020000Z
+DTEND:20201206T043000Z
+SUMMARY:Magical Strings — Three Rivers Virtual Holiday Homebound Concert
+LOCATION:Vimeo\, Online Stream
+DESCRIPTION:Tickets: https =//vimeo.com/479388039\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

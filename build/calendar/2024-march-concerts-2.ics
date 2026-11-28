@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2024-march-concerts-2@magicalstrings.com
+DTSTAMP:20240317T020000Z
+DTSTART:20240317T020000Z
+DTEND:20240317T043000Z
+SUMMARY:Magical Strings — March Concerts with Irish Dancers
+LOCATION:Olalla Community Club\, Olalla\, WA
+DESCRIPTION:Tickets: https://www.olallacommunityclub.org\nMap: https://goo.gl/maps/w8Jdz2pDB4Gca2iW8\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

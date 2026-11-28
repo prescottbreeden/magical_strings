@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:artist-sunday-2021-1@magicalstrings.com
+DTSTAMP:20211129T010000Z
+DTSTART:20211129T010000Z
+DTEND:20211129T033000Z
+SUMMARY:Magical Strings — Artist Sunday
+LOCATION:Issaquah Depot Museum\, Issaquah\, WA
+DESCRIPTION:Tickets: https://downtownissaquah.com/\nMap: https://goo.gl/maps/uLXUDykHyhXq2b9e6\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

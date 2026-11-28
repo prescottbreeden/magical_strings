@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:st-patricks-2025-1@magicalstrings.com
+DTSTAMP:20250309T230000Z
+DTSTART:20250309T230000Z
+DTEND:20250310T013000Z
+SUMMARY:Magical Strings — Magical Strings Celebrates St. Patrick's Day
+LOCATION:Thumbnail Theatre\, Snohomish\, WA
+DESCRIPTION:Tickets: https://ticketpeak.co/tntt/events/10000-Magical%20Strings/30802\nMap: https://g.page/thumbnail-theater-snohomish?share\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR

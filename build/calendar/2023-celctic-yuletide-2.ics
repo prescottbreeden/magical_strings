@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Magical Strings//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2023-celctic-yuletide-2@magicalstrings.com
+DTSTAMP:20231210T230000Z
+DTSTART:20231210T230000Z
+DTEND:20231211T013000Z
+SUMMARY:Magical Strings — 45th Annual Celtic Yuletide
+LOCATION:Shorewood Theatre\, Shoreline\, WA
+DESCRIPTION:Tickets: https://emeraldcityarts.ticketleap.com/magical-strings-celtic-yuletide/\nMap: https://maps.app.goo.gl/kpvG4nPmMG5ZK5hE6\nhttps://www.magicalstrings.com/concerts/
+URL:https://www.magicalstrings.com/concerts/
+END:VEVENT
+END:VCALENDAR
