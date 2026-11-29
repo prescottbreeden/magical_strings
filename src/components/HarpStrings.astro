@@ -138,9 +138,9 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       <span class="harp__keys-label" id="harp-levers-label">Levers</span>
       {
         [
-          ['C', 'Key of C'],
-          ['G', 'Key of G (F♯)'],
-          ['D', 'Key of D (F♯ C♯)'],
+          ['C', 'Levers C: all levers down, no sharps'],
+          ['G', 'Levers G: F levers up, F sharp'],
+          ['D', 'Levers D: F and C levers up, F sharp and C sharp'],
         ].map(([k, label], i) => (
           <label>
             <input type="radio" name="harp-key" value={k} checked={i === 0} />
@@ -210,7 +210,7 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
     // Up-and-back arpeggio on the home chord (1-3-5-8-5-3-1).
     const ARPEGGIO = [0, 2, 4, 7, 4, 2, 0];
     // Play scale steps up from the home note's lowest string, so runs sit in
-    // the warm bass register (an octave + a fifth always fits on 22 strings).
+    // the warm bass register (one octave always fits on 22 strings).
     let runTimers: number[] = [];
     const playRun = (steps: number[], gap: number) => {
       runTimers.forEach(clearTimeout);
@@ -249,7 +249,8 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
     let ctx: AudioContext | null = null;
     let out: AudioNode | null = null;
     let soundOn = false;
-    const buffers = new Map<number, AudioBuffer>();
+    // Each buffer is stored with the playbackRate that puts it exactly in tune.
+    const buffers = new Map<number, { buf: AudioBuffer; rate: number }>();
     const pluckBuffer = (freq: number) => {
       const key = Math.round(freq * 100);
       if (buffers.has(key)) return buffers.get(key)!;
@@ -258,6 +259,10 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       const buf = ctx!.createBuffer(1, len, sr);
       const d = buf.getChannelData(0);
       const period = Math.max(2, Math.round(sr / freq));
+      // Karplus–Strong can only use a whole-sample period, and its two-point
+      // averaging filter adds half a sample of delay, so the string actually
+      // sounds at sr / (period - 0.5). Correct for that at playback.
+      const rate = (freq * (period - 0.5)) / sr;
       // Pluck position ~1/7 of the string: comb the noise burst for a
       // rounder, gut-string tone.
       const burst = new Float32Array(period).map(() => Math.random() * 2 - 1);
@@ -268,13 +273,16 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
         d[i] = decay * 0.5 * (d[i - period] + d[i - period + 1]);
       }
       for (let i = 0; i < 160; i++) d[i] *= i / 160; // softer, rounder pluck
-      buffers.set(key, buf);
-      return buf;
+      const entry = { buf, rate };
+      buffers.set(key, entry);
+      return entry;
     };
     const play = (freq: number, velocity: number) => {
       if (!soundOn || !ctx || !out) return;
       const src = ctx.createBufferSource();
-      src.buffer = pluckBuffer(freq);
+      const { buf, rate } = pluckBuffer(freq);
+      src.buffer = buf;
+      src.playbackRate.value = rate;
       const g = ctx.createGain();
       g.gain.value = 0.16 + 0.22 * velocity;
       src.connect(g).connect(out);
@@ -421,10 +429,13 @@ const soundbox = `M${r(A.x)} ${r(A.y)} L${r(B.x)} ${r(B.y)} L${r(B.x + 34 * n.x)
       stroke: #3b5ea8;
       stroke-width: 1.5;
     }
+    // Home strings glow; C (red) and F (blue) keep their traditional colour.
     :global(.harp__string--home) {
-      stroke: #fff4cf;
       stroke-width: 2.4;
       filter: drop-shadow(0 0 2px rgba(228, 189, 69, 0.9));
+    }
+    :global(.harp__string--home:not(.harp__string--c):not(.harp__string--f)) {
+      stroke: #fff4cf;
     }
     :global(.harp__string.is-ringing) {
       stroke: var(--gold-bright);
